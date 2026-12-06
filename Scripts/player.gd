@@ -5,20 +5,18 @@ extends CharacterBody2D
 
 @export var speed: float = 300.0
 @export_category("Health")
-@export var max_health: int = 100
 
-var current_health: int = 100
 var is_dead: bool = false
 var last_direction: String = "S"
-var damage_multiplier: float = 1.0
-var move_speed_multiplier: float = 1.0
-
-signal health_changed(current_health: int, max_health: int)
 
 func _ready() -> void:
-	current_health = max_health
+	pass
 
 func _physics_process(_delta: float) -> void:
+	if is_dead:
+		velocity = Vector2.ZERO
+		return
+
 	var direction := Input.get_vector(
 		"left",
 		"right",
@@ -26,7 +24,8 @@ func _physics_process(_delta: float) -> void:
 		"down"
 	)
 
-	velocity = direction * speed * move_speed_multiplier
+	velocity = direction * speed * PlayerStats.move_speed_multiplier
+
 	move_and_slide()
 
 	update_animation(direction)
@@ -87,22 +86,20 @@ func play_direction(prefix: String) -> void:
 	anim.play(animation_name)
 
 func take_damage(amount: int) -> void:
-	if is_dead or amount <= 0:
+	if is_dead:
 		return
 
-	current_health = max(0, current_health - amount)
-	health_changed.emit(current_health, max_health)
+	PlayerStats.take_damage(amount)
 
-	if current_health <= 0:
+	if PlayerStats.current_health <= 0:
 		die()
 
 
 func heal(amount: int) -> void:
-	if is_dead or amount <= 0:
+	if is_dead:
 		return
 
-	current_health = min(max_health, current_health + amount)
-	health_changed.emit(current_health, max_health)
+	PlayerStats.heal(amount)
 
 
 func die() -> void:
@@ -110,37 +107,14 @@ func die() -> void:
 		return
 
 	is_dead = true
+	velocity = Vector2.ZERO
+
 	print("JOUEUR MORT")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		take_damage(10)
+		pass
+		#take_damage(10)
 
 	if event.is_action_pressed("ui_cancel"):
 		heal(10)
-
-
-func apply_upgrade(upgrade_id: String) -> void:
-	match upgrade_id:
-		"max_hp":
-			max_health += 30
-			current_health = min(current_health + 30, max_health)
-
-		"max_hp_2":
-			max_health += 60
-			current_health = min(current_health + 60, max_health)
-
-		"damage":
-			damage_multiplier += 0.25
-
-		"damage_2":
-			damage_multiplier += 0.50
-
-		"speed":
-			move_speed_multiplier += 0.10
-
-	# Actualise immédiatement toute l'interface.
-	health_changed.emit(current_health, max_health)
-
-	print("Amélioration obtenue : ", upgrade_id)
-	print("PV : ", current_health, " / ", max_health)

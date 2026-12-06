@@ -11,7 +11,7 @@ extends ProgressBar
 @export var damage_flash_duration: float = 0.2
 
 @export_category("Red Neon")
-@export var health_color: Color = Color("c00029ff")
+@export var health_color: Color = Color("#c00029")
 @export var damage_color: Color = Color("#681020")
 @export var background_color: Color = Color("#200811")
 
@@ -29,28 +29,29 @@ func _ready() -> void:
 	show_percentage = false
 	damage_bar.show_percentage = false
 
-	# La barre des dégâts doit rester derrière la barre principale.
 	damage_bar.z_index = -1
 
 	setup_bar_style(self, health_color, background_color)
 	setup_bar_style(damage_bar, damage_color, background_color)
 
-	var player = get_tree().get_first_node_in_group("player")
+	# Connexion au système centralisé.
+	if not PlayerStats.health_changed.is_connected(_on_health_changed):
+		PlayerStats.health_changed.connect(_on_health_changed)
 
-	if player == null:
-		push_warning("HealthBar : joueur introuvable !")
-		return
+	# Initialisation avec les vraies valeurs.
+	max_value = PlayerStats.max_health
+	value = PlayerStats.current_health
 
-	max_value = player.max_health
-	value = player.current_health
+	damage_bar.max_value = PlayerStats.max_health
+	damage_bar.value = PlayerStats.current_health
 
-	damage_bar.max_value = player.max_health
-	damage_bar.value = player.current_health
+	previous_health = PlayerStats.current_health
 
-	previous_health = player.current_health
+	hp_label.add_theme_color_override(
+		"font_shadow_color",
+		Color("#e70033")
+	)
 
-	hp_label.add_theme_color_override("font_shadow_color", Color.RED)
-	hp_label.add_theme_color_override("font_shadow_color", Color("e70033ff"))
 	hp_label.add_theme_constant_override("shadow_offset_x", 0)
 	hp_label.add_theme_constant_override("shadow_offset_y", 0)
 	hp_label.add_theme_constant_override("shadow_outline_size", 8)
@@ -58,7 +59,10 @@ func _ready() -> void:
 	update_label()
 	update_low_health_effect()
 
-	player.health_changed.connect(_on_health_changed)
+
+func _exit_tree() -> void:
+	if PlayerStats.health_changed.is_connected(_on_health_changed):
+		PlayerStats.health_changed.disconnect(_on_health_changed)
 
 
 func setup_bar_style(
@@ -90,18 +94,18 @@ func _on_health_changed(
 	var took_damage := current_health < previous_health
 	var got_healed := current_health > previous_health
 
-	# Actualise les deux maxima.
+	# Actualisation des maxima.
 	max_value = new_max_health
 	damage_bar.max_value = new_max_health
 
-	# Arrête les anciennes animations.
+	# Arrêt des anciennes animations.
 	if health_tween and health_tween.is_running():
 		health_tween.kill()
 
 	if damage_tween and damage_tween.is_running():
 		damage_tween.kill()
 
-	# Animation de la barre principale.
+	# Animation principale.
 	health_tween = create_tween()
 	health_tween.set_trans(Tween.TRANS_CUBIC)
 	health_tween.set_ease(Tween.EASE_OUT)
@@ -116,9 +120,9 @@ func _on_health_changed(
 	if took_damage:
 		play_damage_effect()
 
-		# La barre secondaire attend avant de rejoindre la vie.
 		damage_tween = create_tween()
 		damage_tween.tween_interval(damage_delay)
+
 		damage_tween.tween_property(
 			damage_bar,
 			"value",
@@ -127,8 +131,8 @@ func _on_health_changed(
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	elif got_healed:
-		# Lors d'un soin ou d'une amélioration, elle rejoint la vie.
 		damage_tween = create_tween()
+
 		damage_tween.tween_property(
 			damage_bar,
 			"value",
@@ -141,6 +145,7 @@ func _on_health_changed(
 
 	previous_health = current_health
 	update_label()
+	update_low_health_effect()
 
 
 func update_health_value(new_value: float) -> void:
@@ -160,13 +165,13 @@ func update_label() -> void:
 
 
 func play_damage_effect() -> void:
-	# Flash rouge/blanc.
 	if flash_tween and flash_tween.is_running():
 		flash_tween.kill()
 
 	self_modulate = Color(0.467, 0.0, 0.11, 1.0)
 
 	flash_tween = create_tween()
+
 	flash_tween.tween_property(
 		self,
 		"self_modulate",
@@ -174,13 +179,13 @@ func play_damage_effect() -> void:
 		damage_flash_duration
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	# Impact sur le texte des PV.
 	if label_tween and label_tween.is_running():
 		label_tween.kill()
 
 	hp_label.scale = Vector2(1.3, 1.3)
 
 	label_tween = create_tween()
+
 	label_tween.tween_property(
 		hp_label,
 		"scale",

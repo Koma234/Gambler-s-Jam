@@ -22,7 +22,12 @@ func add_xp(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	current_xp += amount
+	var final_amount := maxi(
+		1,
+		roundi(amount * PlayerStats.xp_gain_multiplier)
+	)
+
+	current_xp += final_amount
 
 	while current_xp >= xp_to_next_level:
 		current_xp -= xp_to_next_level

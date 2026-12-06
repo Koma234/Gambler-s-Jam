@@ -21,21 +21,27 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(target):
 		return
 
-	# Rotation vers l'ennemi
-	var direction = target.global_position - global_position
+	var direction := target.global_position - global_position
 	global_rotation = direction.angle()
 
-	# Tir automatique
 	shoot_timer -= delta
 
 	if shoot_timer <= 0.0:
 		shoot()
-		shoot_timer = fire_rate
+		shoot_timer = fire_rate / maxf(
+			PlayerStats.fire_rate_multiplier,
+			0.01
+		)
 
 
 func find_nearest_enemy() -> Node2D:
 	var nearest_enemy: Node2D = null
-	var nearest_distance: float = attack_range * attack_range
+
+	var effective_range := (
+		attack_range + PlayerStats.attack_range_bonus
+	)
+
+	var nearest_distance := effective_range * effective_range
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy):
@@ -45,9 +51,9 @@ func find_nearest_enemy() -> Node2D:
 			continue
 
 		if enemy.is_queued_for_deletion():
-			pass
+			continue
 
-		var distance = global_position.distance_squared_to(
+		var distance := global_position.distance_squared_to(
 			enemy.global_position
 		)
 
@@ -65,25 +71,35 @@ func shoot() -> void:
 	if not is_instance_valid(target):
 		return
 
-	var player = get_tree().get_first_node_in_group("player")
+	var count := maxi(1, PlayerStats.projectile_count)
 
-	if player == null:
-		return
-
-	var bullet = bullet_scene.instantiate()
-
-	var direction = (
+	var base_direction := (
 		target.global_position - muzzle.global_position
 	).normalized()
 
-	get_tree().current_scene.add_child(bullet)
+	for i in range(count):
+		var bullet = bullet_scene.instantiate()
 
-	bullet.global_position = muzzle.global_position
-	bullet.setup(direction)
+		var angle := 0.0
 
-	# Calcul des dégâts avec les améliorations
-	var final_damage: int = roundi(
-		damage * player.damage_multiplier
-	)
+		if count > 1:
+			var t := float(i) / float(count - 1)
 
-	bullet.damage = final_damage
+			angle = deg_to_rad(
+				lerpf(
+					-PlayerStats.projectile_spread_degrees / 2.0,
+					PlayerStats.projectile_spread_degrees / 2.0,
+					t
+				)
+			)
+
+		var direction := base_direction.rotated(angle)
+
+		get_tree().current_scene.add_child(bullet)
+
+		bullet.global_position = muzzle.global_position
+		bullet.setup(direction)
+
+		bullet.damage = roundi(
+			damage * PlayerStats.damage_multiplier
+		)

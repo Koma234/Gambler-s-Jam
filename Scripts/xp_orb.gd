@@ -1,3 +1,4 @@
+
 extends Area2D
 
 @export_category("XP")
@@ -68,12 +69,10 @@ func _play_recoil(delta: float) -> void:
 func _move_to_xp_bar(delta: float) -> void:
 	var target_position: Vector2
 
-	# Position de la barre d'XP convertie en coordonnées du monde
 	if is_instance_valid(xp_bar):
 		var target_screen := xp_bar.get_global_transform_with_canvas() * (xp_bar.size * 0.5)
 		target_position = get_viewport().get_canvas_transform().affine_inverse() * target_screen
 	else:
-		# Si la barre n'est pas trouvée, l'orbe rejoint le joueur
 		target_position = player.global_position
 
 	current_speed = move_toward(
@@ -88,15 +87,19 @@ func _move_to_xp_bar(delta: float) -> void:
 	)
 
 	if global_position.distance_to(target_position) < 18.0:
-		_collect()
+		collect()
 
 
-func _collect() -> void:
+func collect() -> void:
 	if collected:
 		return
 
 	collected = true
 
-	XpManager.add_xp(xp_amount)
+	var final_xp := roundi(
+		xp_amount * PlayerStats.xp_gain_multiplier
+	)
+
+	XpManager.add_xp(final_xp)
 
 	queue_free()

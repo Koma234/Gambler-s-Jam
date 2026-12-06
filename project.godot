@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 LitManager="*uid://brf2hvdtyyw3q"
 XpManager="*uid://daftc4ytx82w6"
 UpgradeManager="*uid://d1mb2p6c2juq5"
+PlayerStats="*uid://iog0uhdow2i1"
 
 [display]
 
@@ -36,6 +37,7 @@ enabled=PackedStringArray("res://addons/lit/plugin.cfg", "res://addons/shipitch/
 [global_group]
 
 player=""
+xp_orbs=""
 
 [input]
 

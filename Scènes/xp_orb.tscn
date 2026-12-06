@@ -30,7 +30,7 @@ diffuse_texture = ExtResource("2_3f5fy")
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e118"]
 radius = 8.0
 
-[node name="XPOrb" type="Area2D" unique_id=432646870]
+[node name="XPOrb" type="Area2D" unique_id=432646870 groups=["xp_orbs"]]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_3f5fy")

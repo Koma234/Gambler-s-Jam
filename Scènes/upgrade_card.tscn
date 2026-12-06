@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ccfd0f64l6d4b" path="res://Sprites/frames_unit.png" id="3_2rso2"]
 [ext_resource type="Shader" uid="uid://cvpg7ibdgkwks" path="res://Shaders/Burn.gdshader" id="3_ef222"]
 [ext_resource type="Texture2D" uid="uid://dtxdspehknsj" path="res://icon.svg" id="3_mp2vp"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="7_gj02s"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_o8fba"]
 
@@ -96,12 +97,13 @@ texture = SubResource("AtlasTexture_mse78")
 
 [node name="MarginContainer2" type="MarginContainer" parent="CardGroup" unique_id=1079116338]
 offset_left = 64.0
-offset_right = 256.0
-offset_bottom = 48.0
+offset_right = 248.0
+offset_bottom = 40.0
 
 [node name="Title" type="Label" parent="CardGroup/MarginContainer2" unique_id=536965259]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = ExtResource("7_gj02s")
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -123,33 +125,41 @@ layout_mode = 2
 [node name="RarityLabel" type="Label" parent="CardGroup/Content/Header" unique_id=1360823349]
 custom_minimum_size = Vector2(13, 13)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_gj02s")
+theme_override_font_sizes/font_size = 20
 
 [node name="IconLabel" type="Label" parent="CardGroup/Content/Header" unique_id=1797129449]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_gj02s")
+theme_override_font_sizes/font_size = 20
 
 [node name="Separator" type="ColorRect" parent="CardGroup/Content" unique_id=1910862285]
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CardGroup" unique_id=329651376]
 offset_left = 40.0
-offset_top = 256.0
+offset_top = 280.0
 offset_right = 216.0
-offset_bottom = 384.0
+offset_bottom = 368.0
 
 [node name="Description" type="Label" parent="CardGroup/MarginContainer" unique_id=1121605786]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_gj02s")
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Footer" type="Label" parent="CardGroup" unique_id=1690910453]
 texture_filter = 1
-offset_left = 50.0
+offset_left = 16.0
 offset_top = 400.0
-offset_right = 201.0
+offset_right = 258.0
 offset_bottom = 423.0
+theme_override_fonts/font = ExtResource("7_gj02s")
+theme_override_font_sizes/font_size = 16
 text = "CLIC POUR CHOISIR"
 horizontal_alignment = 1
 vertical_alignment = 1
