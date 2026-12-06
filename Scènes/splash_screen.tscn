@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://enbtowowgacl"]
+
+[node name="SplashScreen" type="TextureRect" unique_id=1392026364]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackGround" type="TextureRect" parent="." unique_id=1526912306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="." unique_id=750707637]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start" type="TextureButton" parent="." unique_id=1295832214]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = 173.0
+offset_right = 161.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CopyRight" type="Label" parent="." unique_id=971903155]
+layout_mode = 0
+offset_left = 1583.0
+offset_top = 940.0
+offset_right = 1883.0
+offset_bottom = 1040.0
+
+[node name="AnimatedSplashScreen" type="AnimationPlayer" parent="." unique_id=842197003]

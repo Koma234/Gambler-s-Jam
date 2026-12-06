@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bmlka77bfhfpd"]
+
+[ext_resource type="Script" uid="uid://bsm4mjf12bd64" path="res://Scripts/main_menu.gd" id="1_ipk1v"]
+[ext_resource type="Script" uid="uid://cbgw2nfn6yk7m" path="res://Scripts/button_container.gd" id="2_p86cd"]
+
+[node name="Main_Menu" type="Control" unique_id=459411052]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ipk1v")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=197832145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="RichTextLabel" parent="TextureRect" unique_id=326521997]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 175.0
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "Title"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="TextureRect" unique_id=237868156]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 472.0
+offset_right = 767.0
+offset_bottom = 800.0
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("2_p86cd")
+
+[node name="Play" type="Button" parent="TextureRect/ButtonContainer" unique_id=208815584]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Play"
+
+[node name="Settings" type="Button" parent="TextureRect/ButtonContainer" unique_id=1811291399]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+
+[node name="Quit" type="Button" parent="TextureRect/ButtonContainer" unique_id=816628578]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Quit
+"
+
+[node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=684460753]
+layout_mode = 0
+offset_left = 960.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[connection signal="pressed" from="TextureRect/ButtonContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="TextureRect/ButtonContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="TextureRect/ButtonContainer/Quit" to="." method="_on_quit_pressed"]

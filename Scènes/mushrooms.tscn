@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://ee151pu251om"]
+
+[ext_resource type="Script" uid="uid://cl3ddtofrqhhw" path="res://Scripts/mushrooms.gd" id="1_gpq2e"]
+[ext_resource type="Texture2D" uid="uid://b62cliijl8ixc" path="res://Sprites/Monsters/Mushroom-Idle.png" id="1_hbv0l"]
+[ext_resource type="PackedScene" uid="uid://cbxvojn5djh2w" path="res://Scènes/damage_number.tscn" id="3_0ck17"]
+[ext_resource type="Shader" uid="uid://xunxt8h3acri" path="res://Shaders/Dissolve.gdshader" id="3_nej8s"]
+[ext_resource type="PackedScene" uid="uid://cgu3te8acf8x2" path="res://Scènes/xp_orb.tscn" id="4_ec2tl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nej8s"]
+shader = ExtResource("3_nej8s")
+shader_parameter/progress = 0.0
+shader_parameter/float_dist = 6.0
+shader_parameter/progress_rand_range = 50.0
+shader_parameter/texture_size = Vector2(1, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpq2e"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nej8s"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ec2tl"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ck17"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3qxh"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycruo"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn5jh"]
+atlas = ExtResource("1_hbv0l")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mse78"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpq2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nej8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ec2tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ck17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3qxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycruo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bn5jh")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4sfu5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mse78"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mse78"]
+polygon = PackedVector2Array(10, 4, 11, 4, 11, 5, 12, 5, 12, 6, 13, 6, 13, 8, 14, 8, 14, 10, 15, 10, 15, 15, 14, 15, 14, 16, 6, 16, 6, 22, 7, 22, 7, 27, 6, 27, 6, 32, 2, 32, 2, 31, 1, 31, 1, 30, 0, 30, 0, 31, -1, 31, -1, 32, -5, 32, -5, 28, -6, 28, -6, 27, -7, 27, -7, 26, -9, 26, -9, 25, -10, 25, -10, 22, -9, 22, -9, 21, -7, 21, -7, 20, -6, 20, -6, 16, -14, 16, -14, 15, -15, 15, -15, 10, -14, 10, -14, 8, -13, 8, -13, 6, -12, 6, -12, 5, -11, 5, -11, 4, -10, 4, -10, 3, -9, 3, -9, 2, -6, 2, -6, 1, -4, 1, -4, 0, 4, 0, 4, 1, 6, 1, 6, 2, 9, 2, 9, 3, 10, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec2tl"]
+bg_color = Color(0.7411765, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[node name="Mushrooms" type="CharacterBody2D" unique_id=1999422191]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("1_gpq2e")
+xp_orb_scene = ExtResource("4_ec2tl")
+damage_number_scene = ExtResource("3_0ck17")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1435627300]
+material = SubResource("ShaderMaterial_nej8s")
+sprite_frames = SubResource("SpriteFrames_mse78")
+animation = &"idle"
+frame = 1
+frame_progress = 0.60207194
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=384644225]
+position = Vector2(0, 17)
+shape = SubResource("CapsuleShape2D_4sfu5")
+
+[node name="EntranceTimer" type="Timer" parent="." unique_id=513249242]
+wait_time = 1.25
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1000334281]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1675265936]
+position = Vector2(0, 17)
+shape = SubResource("CapsuleShape2D_mse78")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1855292520]
+occluder = SubResource("OccluderPolygon2D_mse78")
+
+[node name="HealthBar_ennemie" type="ProgressBar" parent="." unique_id=1608623836]
+offset_left = -16.0
+offset_top = -6.0
+offset_right = 16.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_ec2tl")
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[connection signal="timeout" from="EntranceTimer" to="." method="_on_entrance_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

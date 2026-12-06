@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cfyn6nacy6yx0"]
+
+[ext_resource type="Script" uid="uid://ca1tx1m50eepd" path="res://Scripts/gun.gd" id="1_4qc81"]
+[ext_resource type="Texture2D" uid="uid://bhdj81pp7wlxf" path="res://Sprites/Weapons/Revolver.png" id="2_j3lh2"]
+
+[node name="Gun" type="Node2D" unique_id=2059348964]
+scale = Vector2(3, 3)
+script = ExtResource("1_4qc81")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1641902656]
+texture = ExtResource("2_j3lh2")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=434857949]

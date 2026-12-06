@@ -1,0 +1,48 @@
+[gd_scene format=4 uid="uid://cgu3te8acf8x2"]
+
+[ext_resource type="Script" uid="uid://dug52fucjqbf2" path="res://Scripts/xp_orb.gd" id="1_3f5fy"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_fxlmm"]
+[ext_resource type="Texture2D" uid="uid://dwy48suu5xain" path="res://Sprites/XP_Orb.png" id="2_3f5fy"]
+[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="2_pps2h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5fy"]
+shader = ExtResource("1_fxlmm")
+shader_parameter/emissive_strength = 1.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = true
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_x6yac"]
+diffuse_texture = ExtResource("2_3f5fy")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0e118"]
+radius = 8.0
+
+[node name="XPOrb" type="Area2D" unique_id=432646870]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_3f5fy")
+
+[node name="LitSprite2D" type="Sprite2D" parent="." unique_id=1063778324]
+material = SubResource("ShaderMaterial_3f5fy")
+texture = SubResource("CanvasTexture_x6yac")
+script = ExtResource("2_pps2h")
+lit_version = "1.1.9"
+emissive_strength = 1.0
+self_shadow = true
+metadata/_custom_type_script = "uid://drrhypxeb6nsg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1727064739]
+shape = SubResource("CircleShape2D_0e118")

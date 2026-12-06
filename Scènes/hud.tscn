@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://cysubaws8xmfb"]
+
+[ext_resource type="Shader" uid="uid://cf5xllq4wrcw7" path="res://Shaders/liquid.gdshader" id="1_kaqeu"]
+[ext_resource type="Script" uid="uid://dp3swsxi27i5w" path="res://Scripts/lvl.gd" id="1_maq5h"]
+[ext_resource type="Script" uid="uid://bqbbprbfxysrh" path="res://Scripts/xp_bar.gd" id="2_7yc4i"]
+[ext_resource type="Script" uid="uid://bi1ougk7otpyn" path="res://Scripts/health_bar.gd" id="4_5mips"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="5_ltgc0"]
+[ext_resource type="Script" uid="uid://del2hufus4ivw" path="res://Scripts/upgrade_menu.gd" id="5_yrnhy"]
+[ext_resource type="PackedScene" uid="uid://c5vkyuky4n8yo" path="res://Scènes/upgrade_card.tscn" id="6_6swfd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
+shader = ExtResource("1_kaqeu")
+shader_parameter/progress = 0.0
+shader_parameter/empty_color = Color(0.015, 0.025, 0.06, 1)
+shader_parameter/liquid_color = Color(0, 0.8, 1, 1)
+shader_parameter/bright_color = Color(0, 0.95, 1, 1)
+shader_parameter/glow_color = Color(0.3, 1, 1, 1)
+shader_parameter/wave_amplitude = 0.025
+shader_parameter/wave_frequency = 18.0
+shader_parameter/wave_speed = 2.0
+shader_parameter/glow_intensity = 1.2
+shader_parameter/edge_glow_width = 0.025
+shader_parameter/liquid_gradient = 0.35
+shader_parameter/shimmer_speed = 1.2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mse78"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[node name="HUD" type="CanvasLayer" unique_id=19279673]
+
+[node name="Lvl" type="RichTextLabel" parent="." unique_id=543555856]
+offset_left = 768.0
+offset_top = 992.0
+offset_right = 1152.0
+offset_bottom = 1040.0
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_maq5h")
+
+[node name="XPBar" type="ProgressBar" parent="." unique_id=1368027784]
+material = SubResource("ShaderMaterial_mse78")
+offset_top = 1040.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+show_percentage = false
+script = ExtResource("2_7yc4i")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1394305391]
+offset_left = 640.0
+offset_top = 32.0
+offset_right = 1280.0
+offset_bottom = 64.0
+value = 100.0
+show_percentage = false
+script = ExtResource("4_5mips")
+
+[node name="DamageBar" type="ProgressBar" parent="HealthBar" unique_id=1765841822]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 32.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_mse78")
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HealthBar" unique_id=1952613952]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("5_ltgc0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="UpgradeMenu" type="Control" parent="." unique_id=1165603724]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_yrnhy")
+card_scene = ExtResource("6_6swfd")
+
+[node name="DimBackground" type="ColorRect" parent="UpgradeMenu" unique_id=779575933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.5803922)
+
+[node name="Panel" type="Panel" parent="UpgradeMenu" unique_id=1603637823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UpgradeMenu/Panel" unique_id=1361231427]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -300.0
+offset_right = 500.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UpgradeMenu/Panel/VBoxContainer" unique_id=710127981]
+layout_mode = 2
+
+[node name="CardsContainer" type="HBoxContainer" parent="UpgradeMenu/Panel/VBoxContainer" unique_id=190801131]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1

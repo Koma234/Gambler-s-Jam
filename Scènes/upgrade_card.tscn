@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://c5vkyuky4n8yo"]
+
+[ext_resource type="Script" uid="uid://dsw6slrav483p" path="res://Scripts/upgrade_card.gd" id="1_o5h2s"]
+[ext_resource type="Shader" uid="uid://46q452tgnx58" path="res://Shaders/Burn2.gdshader" id="2_m1lfh"]
+[ext_resource type="Shader" uid="uid://c0xcq706yvugb" path="res://Shaders/Holographique.gdshader" id="2_unuwn"]
+[ext_resource type="Texture2D" uid="uid://ccfd0f64l6d4b" path="res://Sprites/frames_unit.png" id="3_2rso2"]
+[ext_resource type="Shader" uid="uid://cvpg7ibdgkwks" path="res://Shaders/Burn.gdshader" id="3_ef222"]
+[ext_resource type="Texture2D" uid="uid://dtxdspehknsj" path="res://icon.svg" id="3_mp2vp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o8fba"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p0la2"]
+noise = SubResource("FastNoiseLite_o8fba")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gj02s"]
+shader = ExtResource("2_m1lfh")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_p0la2")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.06
+shader_parameter/burn_color = Color(0.2, 0.9, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6swfd"]
+shader = ExtResource("2_unuwn")
+shader_parameter/rarity_color = Color(0.2, 0.8, 1, 1)
+shader_parameter/mouse_pos = Vector2(0.5, 0.5)
+shader_parameter/hover_amount = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p0la2"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gj02s"]
+noise = SubResource("FastNoiseLite_p0la2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1lfh"]
+shader = ExtResource("3_ef222")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_gj02s")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.08
+shader_parameter/burn_color = Color(0.2, 0.9, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mse78"]
+atlas = ExtResource("3_2rso2")
+region = Rect2(0, 0, 64, 96)
+
+[node name="UpgradeCard" type="Control" unique_id=662081903]
+custom_minimum_size = Vector2(250, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5h2s")
+
+[node name="CardGroup" type="CanvasGroup" parent="." unique_id=1882649911]
+material = SubResource("ShaderMaterial_gj02s")
+fit_margin = 12.0
+
+[node name="Background" type="ColorRect" parent="CardGroup" unique_id=978701066]
+material = SubResource("ShaderMaterial_6swfd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DarkOverlay" type="ColorRect" parent="CardGroup" unique_id=842030693]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15294118, 0.15294118, 0.15294118, 0.28627452)
+
+[node name="ArtFrame" type="Panel" parent="CardGroup" unique_id=1200464765]
+offset_left = 45.0
+offset_top = 70.0
+offset_right = 196.0
+offset_bottom = 70.0
+
+[node name="Art" type="TextureRect" parent="CardGroup/ArtFrame" unique_id=878651147]
+material = SubResource("ShaderMaterial_m1lfh")
+layout_mode = 0
+offset_right = 184.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("3_mp2vp")
+
+[node name="CardFrame" type="TextureRect" parent="CardGroup" unique_id=130588176]
+offset_left = 39.0
+offset_top = 2.0
+offset_right = 190.0
+offset_bottom = 98.0
+texture = SubResource("AtlasTexture_mse78")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardGroup" unique_id=1079116338]
+offset_left = 64.0
+offset_right = 256.0
+offset_bottom = 48.0
+
+[node name="Title" type="Label" parent="CardGroup/MarginContainer2" unique_id=536965259]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Content" type="VBoxContainer" parent="CardGroup" unique_id=2110550070]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 235.0
+offset_right = 201.0
+offset_bottom = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="HBoxContainer" parent="CardGroup/Content" unique_id=92865804]
+layout_mode = 2
+
+[node name="RarityLabel" type="Label" parent="CardGroup/Content/Header" unique_id=1360823349]
+custom_minimum_size = Vector2(13, 13)
+layout_mode = 2
+
+[node name="IconLabel" type="Label" parent="CardGroup/Content/Header" unique_id=1797129449]
+layout_mode = 2
+
+[node name="Separator" type="ColorRect" parent="CardGroup/Content" unique_id=1910862285]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CardGroup" unique_id=329651376]
+offset_left = 40.0
+offset_top = 256.0
+offset_right = 216.0
+offset_bottom = 384.0
+
+[node name="Description" type="Label" parent="CardGroup/MarginContainer" unique_id=1121605786]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Footer" type="Label" parent="CardGroup" unique_id=1690910453]
+texture_filter = 1
+offset_left = 50.0
+offset_top = 400.0
+offset_right = 201.0
+offset_bottom = 423.0
+text = "CLIC POUR CHOISIR"
+horizontal_alignment = 1
+vertical_alignment = 1

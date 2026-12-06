@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://brh3o3xtgjvg2"]
+
+[ext_resource type="Script" uid="uid://ctyv15f4eyju1" path="res://Scripts/ennemy_spawner.gd" id="1_3k4o7"]
+
+[node name="Ennemy_Spawner" type="Node2D" unique_id=1294528593]
+script = ExtResource("1_3k4o7")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1895570838]
+
+[node name="Timer" type="Timer" parent="." unique_id=2134575552]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
