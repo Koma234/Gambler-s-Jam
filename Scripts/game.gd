@@ -4,6 +4,7 @@ var max_enemies : int
 
 func _ready() -> void:
 	max_enemies = 10
+	$Player/DeathScreen.visible = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

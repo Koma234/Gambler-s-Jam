@@ -1,13 +1,11 @@
 [gd_resource type="GradientTexture2D" format=3 uid="uid://bes26d2o1gq6r"]
 
-[sub_resource type="Gradient" id="Gradient_5arnv"]
+[sub_resource type="Gradient" id="Gradient_3f5fy"]
 interpolation_mode = 2
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
 [resource]
-gradient = SubResource("Gradient_5arnv")
-width = 128
-height = 128
+gradient = SubResource("Gradient_3f5fy")
 use_hdr = true
 fill = 1
 fill_from = Vector2(0.5, 0.5)

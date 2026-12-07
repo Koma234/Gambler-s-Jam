@@ -23,6 +23,7 @@ XpManager="*uid://daftc4ytx82w6"
 UpgradeManager="*uid://d1mb2p6c2juq5"
 PlayerStats="*uid://iog0uhdow2i1"
 CrankManager="*uid://c2gi4xyxwyvlf"
+FunctionLoadingScene="*uid://c4a16xqvnd602"
 
 [display]
 
@@ -82,6 +83,7 @@ space={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 
 [shader_globals]
 

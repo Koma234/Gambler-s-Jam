@@ -1,7 +1,55 @@
 [gd_scene format=3 uid="uid://bmlka77bfhfpd"]
 
 [ext_resource type="Script" uid="uid://bsm4mjf12bd64" path="res://Scripts/main_menu.gd" id="1_ipk1v"]
-[ext_resource type="Script" uid="uid://cbgw2nfn6yk7m" path="res://Scripts/button_container.gd" id="2_p86cd"]
+[ext_resource type="Shader" uid="uid://c0eipgw3lje3m" path="res://Shaders/CRT_effect_animal_well.gdshader" id="2_t3k67"]
+[ext_resource type="Shader" uid="uid://rstsvm88wyk7" path="res://Shaders/BackGround_Noise.gdshader" id="2_wauu2"]
+[ext_resource type="Script" uid="uid://binpwhpnsc04o" path="res://Scripts/play.gd" id="4_m3206"]
+[ext_resource type="Script" uid="uid://pi38hlpogmdc" path="res://Scripts/settings.gd" id="5_8f8hl"]
+[ext_resource type="Script" uid="uid://yrlc50l6lgo0" path="res://Scripts/quit.gd" id="6_uth21"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m3206"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8y7ps"]
+noise = SubResource("FastNoiseLite_m3206")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_voj6n"]
+shader = ExtResource("2_wauu2")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_8y7ps")
+shader_parameter/noise_scale = 0.50000002049012
+shader_parameter/noise_contrast = 1.5
+shader_parameter/noise_offset = 0.0
+shader_parameter/animation_speed = 0.08
+shader_parameter/movement_direction = Vector2(0.1, 0.05)
+shader_parameter/color_1 = Color(0.003, 0.006, 0.012, 1)
+shader_parameter/color_2 = Color(0.008, 0.025, 0.045, 1)
+shader_parameter/color_3 = Color(0.015, 0.075, 0.105, 1)
+shader_parameter/color_4 = Color(0.035, 0.19, 0.21, 1)
+shader_parameter/color_5 = Color(0.12, 0.34, 0.32, 1)
+shader_parameter/threshold_1 = 0.2
+shader_parameter/threshold_2 = 0.4
+shader_parameter/threshold_3 = 0.6
+shader_parameter/threshold_4 = 0.8
+shader_parameter/color_smoothness = 0.30000001192093
+shader_parameter/brightness = 1.50000007125
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
+shader = ExtResource("2_t3k67")
+shader_parameter/pixel_size = 1.0
+shader_parameter/darkness = 0.1
+shader_parameter/contrast = 1.25
+shader_parameter/saturation = 0.85
+shader_parameter/shadow_tint = Color(0.78, 0.86, 1, 1)
+shader_parameter/highlight_tint = Color(0.88, 1, 0.96, 1)
+shader_parameter/color_grading = 0.25
+shader_parameter/glow_strength = 0.8
+shader_parameter/glow_threshold = 0.65
+shader_parameter/glow_radius = 3.0
+shader_parameter/vignette_strength = 0.28
+shader_parameter/vignette_softness = 1.4
+shader_parameter/scanline_strength = 0.30000001192093
+shader_parameter/scanline_density = 2.0
+shader_parameter/chromatic_aberration = 0.25
+shader_parameter/dither_strength = 0.012
 
 [node name="Main_Menu" type="Control" unique_id=459411052]
 layout_mode = 3
@@ -12,7 +60,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ipk1v")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=197832145]
+[node name="TextureRect" type="ColorRect" parent="." unique_id=408248371]
+material = SubResource("ShaderMaterial_voj6n")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,39 +82,52 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ButtonContainer" type="VBoxContainer" parent="TextureRect" unique_id=237868156]
+[node name="Play" type="Button" parent="TextureRect" unique_id=208815584]
 layout_mode = 0
-offset_left = 134.0
+offset_left = 182.0
 offset_top = 472.0
-offset_right = 767.0
-offset_bottom = 800.0
-size_flags_vertical = 4
-theme_override_constants/separation = 20
-alignment = 1
-script = ExtResource("2_p86cd")
-
-[node name="Play" type="Button" parent="TextureRect/ButtonContainer" unique_id=208815584]
-layout_mode = 2
+offset_right = 762.0
+offset_bottom = 568.0
 theme_override_font_sizes/font_size = 64
 text = "Play"
+script = ExtResource("4_m3206")
 
-[node name="Settings" type="Button" parent="TextureRect/ButtonContainer" unique_id=1811291399]
-layout_mode = 2
+[node name="Settings" type="Button" parent="TextureRect" unique_id=1811291399]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 588.0
+offset_right = 762.0
+offset_bottom = 684.0
 theme_override_font_sizes/font_size = 64
 text = "Settings"
+script = ExtResource("5_8f8hl")
 
-[node name="Quit" type="Button" parent="TextureRect/ButtonContainer" unique_id=816628578]
-layout_mode = 2
+[node name="Quit" type="Button" parent="TextureRect" unique_id=816628578]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 704.0
+offset_right = 762.0
+offset_bottom = 800.0
+theme_override_colors/font_color = Color(0.52026945, 1.4980697e-06, 3.3691526e-07, 1)
 theme_override_font_sizes/font_size = 64
 text = "Quit
 "
+script = ExtResource("6_uth21")
 
-[node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=684460753]
-layout_mode = 0
-offset_left = 960.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="CRT" type="ColorRect" parent="." unique_id=1939985100]
+material = SubResource("ShaderMaterial_mse78")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 2.0
+offset_right = 5.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[connection signal="pressed" from="TextureRect/ButtonContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="TextureRect/ButtonContainer/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="TextureRect/ButtonContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="TextureRect/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="TextureRect/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="TextureRect/Quit" to="." method="_on_quit_pressed"]

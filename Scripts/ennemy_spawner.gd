@@ -12,6 +12,12 @@ signal hit_p
 @export var minimum_player_distance: float = 450.0
 @export var maximum_spawn_attempts: int = 20
 
+@export_category("Groupes")
+@export_range(1, 15, 1) var min_group_size: int = 2
+@export_range(1, 15, 1) var max_group_size: int = 5
+@export var group_radius: float = 100.0
+@export var crank_group_bonus: int = 5
+
 @export_category("Difficulté")
 @export var base_max_enemies: int = 8
 @export var base_spawn_interval: float = 2.5
@@ -60,17 +66,52 @@ func _on_timer_timeout() -> void:
 	if enemies.size() >= maximum:
 		return
 
-	var spawn_position := get_spawn_position()
+	# Bonus de taille des groupes selon le CRANK
+	var difficulty_bonus: int = mini(
+		int(CrankManager.get_difficulty() / 5.0),
+		crank_group_bonus
+	)
 
-	if spawn_position == Vector2.INF:
+	var current_max_group: int = max_group_size + difficulty_bonus
+
+	# Taille aléatoire du groupe
+	var group_size: int = randi_range(
+		min_group_size,
+		current_max_group
+	)
+
+	# Ne pas dépasser le nombre maximal d'ennemis
+	var available_slots: int = maximum - enemies.size()
+	group_size = mini(group_size, available_slots)
+
+	if group_size <= 0:
 		return
 
-	var mushroom := mushroom_scene.instantiate() as CharacterBody2D
+	# Position centrale du groupe
+	var group_center: Vector2 = get_spawn_position()
+
+	if group_center == Vector2.INF:
+		return
+
+	# Faire apparaître les ennemis autour du centre
+	for i in range(group_size):
+		var angle: float = randf_range(0.0, TAU)
+		var distance: float = sqrt(randf()) * group_radius
+
+		var offset: Vector2 = Vector2.from_angle(angle) * distance
+		var spawn_position: Vector2 = group_center + offset
+
+		spawn_enemy(spawn_position)
+
+
+func spawn_enemy(spawn_position: Vector2) -> void:
+	var mushroom: CharacterBody2D = mushroom_scene.instantiate() as CharacterBody2D
 
 	if mushroom == null:
 		return
 
 	get_tree().current_scene.add_child(mushroom)
+
 	mushroom.global_position = spawn_position
 
 	mushroom.apply_crank_difficulty(
@@ -82,8 +123,8 @@ func _on_timer_timeout() -> void:
 
 
 func get_spawn_position() -> Vector2:
-	var viewport_size := get_viewport().get_visible_rect().size
-	var camera := get_viewport().get_camera_2d()
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	var camera: Camera2D = get_viewport().get_camera_2d()
 
 	var screen_center: Vector2
 
@@ -93,35 +134,32 @@ func get_spawn_position() -> Vector2:
 		screen_center = player.global_position
 
 	for attempt in range(maximum_spawn_attempts):
-		var side := randi_range(0, 3)
+		var side: int = randi_range(0, 3)
 		var position_on_screen: Vector2
 
 		match side:
-			0: # Haut
+			0:
 				position_on_screen = Vector2(
 					randf_range(0.0, viewport_size.x),
 					-spawn_margin
 				)
-
-			1: # Bas
+			1:
 				position_on_screen = Vector2(
 					randf_range(0.0, viewport_size.x),
 					viewport_size.y + spawn_margin
 				)
-
-			2: # Gauche
+			2:
 				position_on_screen = Vector2(
 					-spawn_margin,
 					randf_range(0.0, viewport_size.y)
 				)
-
-			3: # Droite
+			3:
 				position_on_screen = Vector2(
 					viewport_size.x + spawn_margin,
 					randf_range(0.0, viewport_size.y)
 				)
 
-		var world_position := screen_center + (
+		var world_position: Vector2 = screen_center + (
 			position_on_screen - viewport_size * 0.5
 		)
 

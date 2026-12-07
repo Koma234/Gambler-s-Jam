@@ -108,8 +108,8 @@ func die() -> void:
 
 	is_dead = true
 	velocity = Vector2.ZERO
-
-	print("JOUEUR MORT")
+	
+	$DeathScreen.visible = true
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):

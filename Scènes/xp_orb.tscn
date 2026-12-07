@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_fxlmm"]
 [ext_resource type="Texture2D" uid="uid://dwy48suu5xain" path="res://Sprites/XP_Orb.png" id="2_3f5fy"]
 [ext_resource type="Shader" uid="uid://demkbbls7sa4q" path="res://Shaders/Light.gdshader" id="4_x6yac"]
-[ext_resource type="Texture2D" uid="uid://bes26d2o1gq6r" path="res://new_gradient_texture_2d.tres" id="5_0e118"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5fy"]
 shader = ExtResource("1_fxlmm")
@@ -50,6 +49,19 @@ shader_parameter/ao_step_count = 0
 shader_parameter/ao_step_size = 0.0
 shader_parameter/ao_influence = 0.0
 
+[sub_resource type="Gradient" id="Gradient_3f5fy"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x6yac"]
+gradient = SubResource("Gradient_3f5fy")
+width = 16
+height = 16
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.1)
+
 [node name="XPOrb" type="Area2D" unique_id=432646870 groups=["xp_orbs"]]
 collision_layer = 2
 collision_mask = 7
@@ -64,6 +76,6 @@ shape = SubResource("CircleShape2D_0e118")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2079151266]
 material = SubResource("ShaderMaterial_mse78")
-energy = 0.6
-texture = ExtResource("5_0e118")
+energy = 0.4
+texture = SubResource("GradientTexture2D_x6yac")
 height = 1024.0

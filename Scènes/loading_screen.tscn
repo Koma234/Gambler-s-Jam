@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cww16pua11h8"]
+
+[ext_resource type="Script" uid="uid://ccsk072swi540" path="res://loading_screen.gd" id="1_e0htp"]
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1568340707]
+script = ExtResource("1_e0htp")
+
+[node name="Control" type="Control" parent="." unique_id=1484901790]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=825995812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=302874966]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -44.0
+offset_right = 157.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Loading ..."
+horizontal_alignment = 1
+vertical_alignment = 1

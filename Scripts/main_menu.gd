@@ -9,7 +9,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scènes/game.tscn")
+	FunctionLoadingScene.load_screen_to_scene("res://Scènes/game.tscn")
 
 func _on_settings_pressed() -> void:
 	pass # Replace with function body.

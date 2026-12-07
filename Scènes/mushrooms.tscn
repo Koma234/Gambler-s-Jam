@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cbxvojn5djh2w" path="res://Scènes/damage_number.tscn" id="3_0ck17"]
 [ext_resource type="Shader" uid="uid://xunxt8h3acri" path="res://Shaders/Dissolve.gdshader" id="3_nej8s"]
 [ext_resource type="PackedScene" uid="uid://cgu3te8acf8x2" path="res://Scènes/xp_orb.tscn" id="4_ec2tl"]
+[ext_resource type="Shader" uid="uid://t36qqovj5ahf" path="res://Shaders/Health_Bar_Ennemie.gdshader" id="6_d3qxh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nej8s"]
 shader = ExtResource("3_nej8s")
@@ -77,6 +78,19 @@ animations = [{
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mse78"]
 polygon = PackedVector2Array(10, 4, 11, 4, 11, 5, 12, 5, 12, 6, 13, 6, 13, 8, 14, 8, 14, 10, 15, 10, 15, 15, 14, 15, 14, 16, 6, 16, 6, 22, 7, 22, 7, 27, 6, 27, 6, 32, 2, 32, 2, 31, 1, 31, 1, 30, 0, 30, 0, 31, -1, 31, -1, 32, -5, 32, -5, 28, -6, 28, -6, 27, -7, 27, -7, 26, -9, 26, -9, 25, -10, 25, -10, 22, -9, 22, -9, 21, -7, 21, -7, 20, -6, 20, -6, 16, -14, 16, -14, 15, -15, 15, -15, 10, -14, 10, -14, 8, -13, 8, -13, 6, -12, 6, -12, 5, -11, 5, -11, 4, -10, 4, -10, 3, -9, 3, -9, 2, -6, 2, -6, 1, -4, 1, -4, 0, 4, 0, 4, 1, 6, 1, 6, 2, 9, 2, 9, 3, 10, 3)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gxkl3"]
+shader = ExtResource("6_d3qxh")
+shader_parameter/fill_amount = 1.0
+shader_parameter/animation_speed = 1.5
+shader_parameter/energy_intensity = 2.0
+shader_parameter/electric_intensity = 0.8570000407075
+shader_parameter/edge_glow = 2.5
+shader_parameter/deep_red = Color(0.2, 0.002, 0.012, 1)
+shader_parameter/plasma_red = Color(1, 0.015, 0.025, 1)
+shader_parameter/plasma_orange = Color(1, 0.2, 0.025, 1)
+shader_parameter/hot_white = Color(1, 0.85, 0.65, 1)
+shader_parameter/empty_color = Color(0.012, 0.008, 0.018, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ec2tl"]
 bg_color = Color(0.7411765, 0, 0, 1)
 corner_radius_top_left = 20
@@ -119,6 +133,7 @@ shape = SubResource("CapsuleShape2D_mse78")
 occluder = SubResource("OccluderPolygon2D_mse78")
 
 [node name="HealthBar_ennemie" type="ProgressBar" parent="." unique_id=1608623836]
+material = SubResource("ShaderMaterial_gxkl3")
 offset_left = -16.0
 offset_top = -6.0
 offset_right = 16.0

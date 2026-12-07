@@ -1,3 +1,60 @@
 [gd_scene format=3 uid="uid://bmhcfo6vqb4co"]
 
+[ext_resource type="Script" uid="uid://cfd8rx7h3g68t" path="res://Scripts/death_screen.gd" id="1_lot31"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="1_q25uw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lot31"]
+bg_color = Color(0.22670761, 0.22670746, 0.22670746, 0.46666667)
+
 [node name="DeathScreen" type="CanvasLayer" unique_id=1222863610]
+script = ExtResource("1_lot31")
+
+[node name="Panel" type="Panel" parent="." unique_id=1521786733]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lot31")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=72491982]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -396.0
+offset_right = 236.0
+offset_bottom = -246.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_q25uw")
+theme_override_font_sizes/normal_font_size = 64
+text = "You'r Dead !!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Button" parent="Panel" unique_id=441523821]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 368.0
+offset_right = 1152.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("1_q25uw")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="Retry" type="Button" parent="Panel" unique_id=920720183]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 512.0
+offset_right = 1152.0
+offset_bottom = 592.0
+theme_override_fonts/font = ExtResource("1_q25uw")
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[connection signal="pressed" from="Panel/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Panel/Retry" to="." method="_on_retry_pressed"]

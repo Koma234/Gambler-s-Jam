@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="5_ltgc0"]
 [ext_resource type="Script" uid="uid://del2hufus4ivw" path="res://Scripts/upgrade_menu.gd" id="5_yrnhy"]
 [ext_resource type="PackedScene" uid="uid://c5vkyuky4n8yo" path="res://Scènes/upgrade_card.tscn" id="6_6swfd"]
-[ext_resource type="Script" uid="uid://c4jn6i5wk0ol7" path="res://SurvivalTimer.gd" id="8_0hh7w"]
+[ext_resource type="Script" uid="uid://c4jn6i5wk0ol7" path="res://Scripts/SurvivalTimer.gd" id="8_0hh7w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
 shader = ExtResource("1_kaqeu")
