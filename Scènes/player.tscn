@@ -1,32 +1,11 @@
-[gd_scene format=4 uid="uid://r45tp0yf33ls"]
+[gd_scene format=3 uid="uid://r45tp0yf33ls"]
 
 [ext_resource type="Script" uid="uid://dc1k6iug8j55u" path="res://Scripts/player.gd" id="1_c544a"]
-[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_cucgj"]
 [ext_resource type="PackedScene" uid="uid://cfyn6nacy6yx0" path="res://Scènes/gun.tscn" id="3_5arnv"]
 [ext_resource type="Texture2D" uid="uid://gus51bo88tao" path="res://Sprites/Player/16x16 Idle-Sheet.png" id="3_anahk"]
-[ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="4_3idgr"]
 [ext_resource type="Texture2D" uid="uid://bhf0ifunn66r" path="res://Sprites/Player/16x16 Walk-Sheet.png" id="4_anahk"]
 [ext_resource type="PackedScene" uid="uid://tlesuukwl086" path="res://Scènes/bullet.tscn" id="4_wss7u"]
 [ext_resource type="Script" uid="uid://bg330s3758y7w" path="res://Scripts/xp_collector.gd" id="8_3idgr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ugyn4"]
-shader = ExtResource("2_cucgj")
-shader_parameter/emissive_strength = 1.0
-shader_parameter/receiver_mask = 1
-shader_parameter/receiver_z = 0
-shader_parameter/receiver_layer = 0
-shader_parameter/self_shadow = true
-shader_parameter/self_rect_count = 0
-shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/specular_strength = 0.5
-shader_parameter/specular_k = 32.0
-shader_parameter/has_specular_map = false
-shader_parameter/metallic_value = 0.0
-shader_parameter/roughness_value = 1.0
-shader_parameter/shadow_steps = 64
-shader_parameter/shadow_min_step = 0.2
-shader_parameter/shadow_ramp = 0.0
-shader_parameter/directional_horizontal_scale = 32.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1k8k"]
 atlas = ExtResource("3_anahk")
@@ -379,19 +358,13 @@ collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_c544a")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=796517061]
-material = SubResource("ShaderMaterial_ugyn4")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1041019723]
 position = Vector2(0, -44)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_jpc5c")
 animation = &"walk_SE"
 frame = 3
 frame_progress = 0.19684497
-script = ExtResource("4_3idgr")
-lit_version = "1.1.9"
-emissive_strength = 1.0
-self_shadow = true
-metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573847141]
 position = Vector2(0, 24)

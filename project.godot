@@ -22,6 +22,7 @@ LitManager="*uid://brf2hvdtyyw3q"
 XpManager="*uid://daftc4ytx82w6"
 UpgradeManager="*uid://d1mb2p6c2juq5"
 PlayerStats="*uid://iog0uhdow2i1"
+CrankManager="*uid://c2gi4xyxwyvlf"
 
 [display]
 
@@ -38,6 +39,7 @@ enabled=PackedStringArray("res://addons/lit/plugin.cfg", "res://addons/shipitch/
 
 player=""
 xp_orbs=""
+level_up_effect=""
 
 [input]
 

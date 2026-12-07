@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://clifcia7d2p4t"]
+
+[ext_resource type="Shader" uid="uid://cuusasqunasno" path="res://Shaders/Shokwave.gdshader" id="1_0ycoc"]
+[ext_resource type="Script" uid="uid://1tkof2ulrf8v" path="res://Scripts/Shockwave.gd" id="2_oc6ot"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
+shader = ExtResource("1_0ycoc")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/progress = 0.0
+shader_parameter/max_radius = 0.8
+shader_parameter/thickness = 0.30000001390074
+shader_parameter/strength = 0.15000001364477003
+shader_parameter/chromatic = 0.3
+shader_parameter/fade_out = true
+shader_parameter/ring_tint = Color(1, 1, 1, 0)
+
+[node name="LevelUpShockwave" type="CanvasLayer" unique_id=52358341]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=452410421 groups=["level_up_effect"]]
+visible = false
+material = SubResource("ShaderMaterial_mse78")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_oc6ot")
+duration = 0.5

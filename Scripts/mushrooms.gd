@@ -20,11 +20,43 @@ signal hit_player
 @export var contact_damage: int = 10
 @export var attack_cooldown: float = 1.0
 
+@export_category("CRANK")
+@export var crank_reward: float = 0.35
+
+var base_health: int
+var base_speed: float
+
 var can_attack: bool = true
 
 var is_dead: bool = false
 var entered: bool = false
 var direction: Vector2
+
+enum EnemyBehavior {
+	HUNTER,
+	FLANKER,
+	CHARGER
+}
+
+enum ChargeState {
+	APPROACH,
+	PREPARING,
+	DASHING,
+	RECOVERING
+}
+
+var behavior: EnemyBehavior = EnemyBehavior.HUNTER
+var charge_state: ChargeState = ChargeState.APPROACH
+
+var orbit_angle: float = 0.0
+var orbit_direction: float = 1.0
+
+var charge_direction: Vector2 = Vector2.ZERO
+var behavior_timer: float = 0.0
+
+var charge_speed_multiplier: float = 3.2
+var orbit_radius: float = 150.0
+var orbit_speed: float = 1.4
 
 
 func _ready() -> void:
@@ -43,20 +75,34 @@ func _ready() -> void:
 		direction = Vector2(sign(dist.x), 0)
 	else:
 		direction = Vector2(0, sign(dist.y))
+	
+	base_health = health
+	base_speed = speed
+	
+	choose_behavior()
 
-
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
 	if not is_instance_valid(player):
 		return
 
-	# Poursuivre le joueur après l'entrée
-	if entered:
-		direction = (player.global_position - global_position).normalized()
+	if not entered:
+		velocity = direction * speed
+		move_and_slide()
+		return
 
-	velocity = direction * speed
+	match behavior:
+		EnemyBehavior.HUNTER:
+			update_hunter()
+
+		EnemyBehavior.FLANKER:
+			update_flanker(delta)
+
+		EnemyBehavior.CHARGER:
+			update_charger(delta)
+
 	move_and_slide()
 
 
@@ -90,6 +136,8 @@ func _finish_death() -> void:
 
 	# Retirer l'ennemi du groupe
 	remove_from_group("enemies")
+	
+	CrankManager.register_kill(crank_reward)
 
 	# Désactiver les collisions
 	$CollisionShape2D.set_deferred("disabled", true)
@@ -153,3 +201,97 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 			await get_tree().create_timer(attack_cooldown).timeout
 
 			can_attack = true
+
+func apply_crank_difficulty(health_multiplier: float, speed_multiplier: float) -> void:
+	health = maxi(1, roundi(base_health * health_multiplier))
+	speed = base_speed * speed_multiplier
+
+	var health_bar = get_node_or_null("HealthBar_ennemie")
+
+	if health_bar:
+		health_bar.max_value = health
+		health_bar.value = health
+
+func choose_behavior() -> void:
+	var difficulty: float = CrankManager.get_difficulty()
+	var roll: float = randf()
+
+	if difficulty < 4.0:
+		behavior = EnemyBehavior.HUNTER
+
+	elif difficulty < 8.0:
+		if roll < 0.35:
+			behavior = EnemyBehavior.FLANKER
+		else:
+			behavior = EnemyBehavior.HUNTER
+
+	else:
+		if roll < 0.30:
+			behavior = EnemyBehavior.CHARGER
+		elif roll < 0.65:
+			behavior = EnemyBehavior.FLANKER
+		else:
+			behavior = EnemyBehavior.HUNTER
+
+	orbit_angle = global_position.angle_to_point(player.global_position)
+	orbit_direction = -1.0 if randf() < 0.5 else 1.0
+
+func update_hunter() -> void:
+	direction = (
+		player.global_position - global_position
+	).normalized()
+
+	velocity = direction * speed
+
+func update_flanker(delta: float) -> void:
+	orbit_angle += delta * orbit_speed * orbit_direction
+
+	var orbit_position: Vector2 = player.global_position + Vector2.RIGHT.rotated(orbit_angle) * orbit_radius
+
+	direction = (
+		orbit_position - global_position
+	).normalized()
+
+	velocity = direction * speed
+
+func update_charger(delta: float) -> void:
+	behavior_timer -= delta
+
+	match charge_state:
+
+		ChargeState.APPROACH:
+			direction = (
+				player.global_position - global_position
+			).normalized()
+
+			velocity = direction * speed
+
+			if global_position.distance_to(player.global_position) < 260.0:
+				charge_state = ChargeState.PREPARING
+				behavior_timer = 0.7
+				velocity = Vector2.ZERO
+
+		ChargeState.PREPARING:
+			velocity = Vector2.ZERO
+
+			if behavior_timer <= 0.0:
+				charge_direction = (
+					player.global_position - global_position
+				).normalized()
+
+				charge_state = ChargeState.DASHING
+				behavior_timer = 0.55
+
+		ChargeState.DASHING:
+			velocity = charge_direction * speed * charge_speed_multiplier
+
+			if behavior_timer <= 0.0:
+				charge_state = ChargeState.RECOVERING
+				behavior_timer = 0.9
+				velocity = Vector2.ZERO
+
+		ChargeState.RECOVERING:
+			velocity = Vector2.ZERO
+
+			if behavior_timer <= 0.0:
+				charge_state = ChargeState.APPROACH

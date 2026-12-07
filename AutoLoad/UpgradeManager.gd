@@ -1,9 +1,13 @@
+
 extends Node
 
 signal choices_ready(cards: Array)
 
 var pending_levels: int = 0
 var waiting_for_choice: bool = false
+var waiting_for_shockwave: bool = false
+
+var shockwave: Node = null
 
 var all_cards: Array[Dictionary] = [
 	{
@@ -15,7 +19,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 30.0,
 		"color": Color("#A5B5C5")
 	},
-
 	{
 		"id": "damage",
 		"name": "Surcharge",
@@ -25,7 +28,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.25,
 		"color": Color("#479BFF")
 	},
-
 	{
 		"id": "speed",
 		"name": "Survoltage",
@@ -35,7 +37,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.10,
 		"color": Color("#55E58A")
 	},
-
 	{
 		"id": "max_hp_2",
 		"name": "Cœur colossal",
@@ -45,7 +46,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 60.0,
 		"color": Color("#C66AFF")
 	},
-
 	{
 		"id": "damage_2",
 		"name": "Destruction",
@@ -55,7 +55,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.50,
 		"color": Color("#FFC34D")
 	},
-
 	{
 		"id": "attaque_speed",
 		"name": "Surcadence",
@@ -65,7 +64,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.25,
 		"color": Color("#FF6B6B")
 	},
-
 	{
 		"id": "xp_boost",
 		"name": "Réacteur d'expérience",
@@ -75,7 +73,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.25,
 		"color": Color("#FFD166")
 	},
-
 	{
 		"id": "range",
 		"name": "Visée améliorée",
@@ -85,7 +82,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 75.0,
 		"color": Color("#55D6FF")
 	},
-
 	{
 		"id": "magnet",
 		"name": "Aimant quantique",
@@ -95,7 +91,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 0.50,
 		"color": Color("#55E5D5")
 	},
-
 	{
 		"id": "double_shot",
 		"name": "Double tir",
@@ -105,7 +100,6 @@ var all_cards: Array[Dictionary] = [
 		"amount": 1.0,
 		"color": Color("#C66AFF")
 	},
-
 	{
 		"id": "triple_shot",
 		"name": "Triple menace",
@@ -118,80 +112,198 @@ var all_cards: Array[Dictionary] = [
 ]
 
 
+# ==========================================
+# INITIALISATION
+# ==========================================
 
 func _ready() -> void:
-	XpManager.level_up.connect(_on_level_up)
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	if not XpManager.level_up.is_connected(_on_level_up):
+		XpManager.level_up.connect(_on_level_up)
+
+# ==========================================
+# LEVEL UP
+# ==========================================
 
 func _on_level_up(_new_level: int) -> void:
+	if PlayerStats.dead:
+		return
+
 	pending_levels += 1
 
-	if not waiting_for_choice:
-		call_deferred("_open_next_offer")
+	if not waiting_for_choice and not waiting_for_shockwave:
+		call_deferred("_start_next_level")
 
 
-func _open_next_offer() -> void:
-	if waiting_for_choice or pending_levels <= 0:
+# ==========================================
+# DÉMARRAGE DU LEVEL UP
+# ==========================================
+
+func _start_next_level() -> void:
+	if waiting_for_choice or waiting_for_shockwave:
+		return
+
+	if pending_levels <= 0:
+		return
+
+	if PlayerStats.dead:
+		pending_levels = 0
+		get_tree().paused = false
 		return
 
 	pending_levels -= 1
+	waiting_for_shockwave = true
+
+	# Mettre le jeu en pause.
+	get_tree().paused = true
+
+	# Laisser une frame pour que la scène soit disponible.
+	await get_tree().process_frame
+
+	# Récupérer la Shockwave.
+	shockwave = get_tree().get_first_node_in_group("level_up_effect")
+
+	if is_instance_valid(shockwave):
+		pass
+		#print("SHOCKWAVE TROUVÉE : ", shockwave.get_path())
+
+		if not shockwave.effect_finished.is_connected(_on_shockwave_finished):
+			shockwave.effect_finished.connect(_on_shockwave_finished)
+
+		shockwave.play_shockwave()
+	else:
+		push_warning("Shockwave introuvable : affichage direct des cartes")
+		_on_shockwave_finished()
+
+
+# ==========================================
+# FIN DE LA SHOCKWAVE
+# ==========================================
+
+func _on_shockwave_finished() -> void:
+	if not waiting_for_shockwave:
+		return
+
+	waiting_for_shockwave = false
+
+	if PlayerStats.dead:
+		pending_levels = 0
+		get_tree().paused = false
+		return
+
+	_open_upgrade_choices()
+
+
+# ==========================================
+# AFFICHAGE DES CARTES
+# ==========================================
+
+func _open_upgrade_choices() -> void:
+	if waiting_for_choice:
+		return
+
+	if PlayerStats.dead:
+		get_tree().paused = false
+		return
+
 	waiting_for_choice = true
 
 	var choices: Array = _draw_cards()
 
-	get_tree().paused = true
 	choices_ready.emit(choices)
 
 
+# ==========================================
+# CHOIX D'AMÉLIORATION
+# ==========================================
 
 func choose_upgrade(card_id: String) -> void:
 	if not waiting_for_choice:
 		return
 
+	if PlayerStats.dead:
+		_cancel_upgrades()
+		return
+
+	var selected_card: Dictionary = {}
+
 	for card in all_cards:
 		if card["id"] == card_id:
-			PlayerStats.apply_upgrade(
-				card["stat"],
-				float(card["amount"])
-			)
+			selected_card = card
 			break
+
+	if selected_card.is_empty():
+		push_warning("Amélioration introuvable : " + card_id)
+		return
+
+	PlayerStats.apply_upgrade(
+		selected_card["stat"],
+		float(selected_card["amount"])
+	)
 
 	waiting_for_choice = false
 
+	# Un autre niveau attend ?
 	if pending_levels > 0:
-		call_deferred("_open_next_offer")
+		call_deferred("_start_next_level")
 	else:
 		get_tree().paused = false
 
+# ==========================================
+# ANNULATION
+# ==========================================
+
+func _cancel_upgrades() -> void:
+	pending_levels = 0
+	waiting_for_choice = false
+	waiting_for_shockwave = false
+
+	get_tree().paused = false
+
+# ==========================================
+# RARETÉS
+# ==========================================
 
 func _rarity_weight(rarity: String) -> float:
 	match rarity:
 		"Commun":
 			return 55.0
+
 		"Peu commun":
 			return 25.0
+
 		"Rare":
 			return 13.0
+
 		"Épique":
 			return 6.0
+
 		"Légendaire":
 			return 1.0
 
 	return 0.0
 
 
+# ==========================================
+# TIRAGE DES CARTES
+# ==========================================
+
 func _draw_cards() -> Array:
-	var pool := all_cards.duplicate()
+	var pool: Array = all_cards.duplicate(true)
 	var result: Array = []
 
 	while result.size() < 3 and not pool.is_empty():
-		var total_weight := 0.0
+		var total_weight: float = 0.0
 
 		for card in pool:
 			total_weight += _rarity_weight(card["rarity"])
 
-		var roll := randf() * total_weight
-		var accumulated := 0.0
+		if total_weight <= 0.0:
+			break
+
+		var roll: float = randf() * total_weight
+		var accumulated: float = 0.0
 
 		for i in range(pool.size()):
 			accumulated += _rarity_weight(pool[i]["rarity"])

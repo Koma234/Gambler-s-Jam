@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://dug52fucjqbf2" path="res://Scripts/xp_orb.gd" id="1_3f5fy"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_fxlmm"]
 [ext_resource type="Texture2D" uid="uid://dwy48suu5xain" path="res://Sprites/XP_Orb.png" id="2_3f5fy"]
-[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="2_pps2h"]
+[ext_resource type="Shader" uid="uid://demkbbls7sa4q" path="res://Shaders/Light.gdshader" id="4_x6yac"]
+[ext_resource type="Texture2D" uid="uid://bes26d2o1gq6r" path="res://new_gradient_texture_2d.tres" id="5_0e118"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5fy"]
 shader = ExtResource("1_fxlmm")
@@ -30,19 +31,39 @@ diffuse_texture = ExtResource("2_3f5fy")
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e118"]
 radius = 8.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
+shader = ExtResource("4_x6yac")
+shader_parameter/light_count = 0
+shader_parameter/light_falloff = 0.0
+shader_parameter/apply_distance_fade = false
+shader_parameter/object_height = 0.0
+shader_parameter/shadows = true
+shader_parameter/soft_shadows = true
+shader_parameter/light_radius = 0.0
+shader_parameter/shadow_march_count = 0
+shader_parameter/shadow_march_min_step = 0.0
+shader_parameter/shadow_march_step_scale = 0.0
+shader_parameter/ambient_amount = 0.0
+shader_parameter/use_directional_light_as_ambient = true
+shader_parameter/ambient_occlusion = true
+shader_parameter/ao_step_count = 0
+shader_parameter/ao_step_size = 0.0
+shader_parameter/ao_influence = 0.0
+
 [node name="XPOrb" type="Area2D" unique_id=432646870 groups=["xp_orbs"]]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_3f5fy")
 
-[node name="LitSprite2D" type="Sprite2D" parent="." unique_id=1063778324]
+[node name="LitSprite2D" type="Sprite2D" parent="." unique_id=276389390]
 material = SubResource("ShaderMaterial_3f5fy")
 texture = SubResource("CanvasTexture_x6yac")
-script = ExtResource("2_pps2h")
-lit_version = "1.1.9"
-emissive_strength = 1.0
-self_shadow = true
-metadata/_custom_type_script = "uid://drrhypxeb6nsg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1727064739]
 shape = SubResource("CircleShape2D_0e118")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2079151266]
+material = SubResource("ShaderMaterial_mse78")
+energy = 0.6
+texture = ExtResource("5_0e118")
+height = 1024.0

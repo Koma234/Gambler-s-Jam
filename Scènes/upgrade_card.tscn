@@ -43,6 +43,7 @@ atlas = ExtResource("3_2rso2")
 region = Rect2(0, 0, 64, 96)
 
 [node name="UpgradeCard" type="Control" unique_id=662081903]
+process_mode = 3
 custom_minimum_size = Vector2(250, 360)
 layout_mode = 3
 anchors_preset = 15

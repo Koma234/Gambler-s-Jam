@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="5_ltgc0"]
 [ext_resource type="Script" uid="uid://del2hufus4ivw" path="res://Scripts/upgrade_menu.gd" id="5_yrnhy"]
 [ext_resource type="PackedScene" uid="uid://c5vkyuky4n8yo" path="res://Scènes/upgrade_card.tscn" id="6_6swfd"]
+[ext_resource type="Script" uid="uid://c4jn6i5wk0ol7" path="res://SurvivalTimer.gd" id="8_0hh7w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
 shader = ExtResource("1_kaqeu")
@@ -80,23 +81,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="WaveConter" type="Label" parent="." unique_id=657378092]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = -452.0
-offset_right = 104.0
-offset_bottom = -412.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_ltgc0")
-theme_override_font_sizes/font_size = 32
-text = "Wave: 1"
-vertical_alignment = 1
-
 [node name="UpgradeMenu" type="Control" parent="." unique_id=1165603724]
 process_mode = 3
 layout_mode = 3
@@ -146,3 +130,28 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
+
+[node name="SurvivalTimer" type="Control" parent="." unique_id=1812691692]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TimeLabel" type="Label" parent="SurvivalTimer" unique_id=657378092]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 844.0
+offset_top = 68.0
+offset_right = 1044.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_ltgc0")
+theme_override_font_sizes/font_size = 32
+text = "Wave: 1"
+vertical_alignment = 1
+script = ExtResource("8_0hh7w")
