@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cfp3ix0kvsudf"]
+
+[ext_resource type="Script" uid="uid://bx2cqvgwhofc3" path="res://Scripts/fps.gd" id="1_fpu5v"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="2_56w5j"]
+
+[node name="FPS" type="CanvasLayer" unique_id=1371884507]
+script = ExtResource("1_fpu5v")
+
+[node name="Label" type="Label" parent="." unique_id=1610335053]
+offset_left = 64.0
+offset_top = 41.0
+offset_right = 256.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("2_56w5j")
+theme_override_font_sizes/font_size = 32

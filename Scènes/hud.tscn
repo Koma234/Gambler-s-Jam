@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://del2hufus4ivw" path="res://Scripts/upgrade_menu.gd" id="5_yrnhy"]
 [ext_resource type="PackedScene" uid="uid://c5vkyuky4n8yo" path="res://Scènes/upgrade_card.tscn" id="6_6swfd"]
 [ext_resource type="Script" uid="uid://c4jn6i5wk0ol7" path="res://Scripts/SurvivalTimer.gd" id="8_0hh7w"]
+[ext_resource type="AudioStream" uid="uid://bp1l3taueewpo" path="res://Sounds/Music/[GOOD VIBE Relaxed Beat] Call Me, Fresh Beat.wav" id="9_i35kv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
 shader = ExtResource("1_kaqeu")
@@ -36,9 +37,9 @@ corner_detail = 20
 
 [node name="Lvl" type="RichTextLabel" parent="." unique_id=543555856]
 offset_left = 768.0
-offset_top = 992.0
+offset_top = 984.0
 offset_right = 1152.0
-offset_bottom = 1040.0
+offset_bottom = 1048.0
 theme_override_fonts/normal_font = ExtResource("5_ltgc0")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
@@ -57,29 +58,41 @@ show_percentage = false
 script = ExtResource("2_7yc4i")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1394305391]
-offset_left = 640.0
-offset_top = 32.0
-offset_right = 1280.0
-offset_bottom = 64.0
+anchors_preset = -1
+anchor_left = 0.333
+anchor_top = 0.030000001
+anchor_right = 0.66700006
+anchor_bottom = 0.059000004
+offset_left = 0.64001465
+offset_top = -0.40000153
+offset_right = -0.6401367
+offset_bottom = 0.27999496
 value = 100.0
 show_percentage = false
 script = ExtResource("4_5mips")
 
 [node name="DamageBar" type="ProgressBar" parent="HealthBar" unique_id=1765841822]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 32.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_mse78")
 show_percentage = false
 
 [node name="HPLabel" type="Label" parent="HealthBar" unique_id=1952613952]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 32.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_ltgc0")
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 25
 
 [node name="UpgradeMenu" type="Control" parent="." unique_id=1165603724]
 process_mode = 3
@@ -133,21 +146,23 @@ alignment = 1
 
 [node name="SurvivalTimer" type="Control" parent="." unique_id=1812691692]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_left = 0.43300003
+anchor_top = 0.081
+anchor_right = 0.554
+anchor_bottom = 0.119
+offset_left = -831.36005
+offset_top = -87.48
+offset_right = -1023.68005
+offset_bottom = -88.520004
 
 [node name="TimeLabel" type="Label" parent="SurvivalTimer" unique_id=657378092]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 844.0
-offset_top = 68.0
-offset_right = 1044.0
-offset_bottom = 108.0
+anchors_preset = -1
+anchor_left = 21.400002
+anchor_top = 2.2
+anchor_right = 26.6
+anchor_bottom = 3.2
+offset_left = -6.1035156e-05
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_ltgc0")
@@ -155,3 +170,7 @@ theme_override_font_sizes/font_size = 32
 text = "Wave: 1"
 vertical_alignment = 1
 script = ExtResource("8_0hh7w")
+
+[node name="Music_Card" type="AudioStreamPlayer2D" parent="." unique_id=1742888590]
+position = Vector2(960, 504)
+stream = ExtResource("9_i35kv")

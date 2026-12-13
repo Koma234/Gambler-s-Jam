@@ -2,7 +2,6 @@ extends Control
 
 @onready var time_label: Label = $"."
 
-
 func _ready() -> void:
 	time_label.text = "00:00"
 

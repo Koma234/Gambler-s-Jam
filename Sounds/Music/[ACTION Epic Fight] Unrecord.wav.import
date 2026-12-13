@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b31r1exmj2emb"
+path="res://.godot/imported/[ACTION Epic Fight] Unrecord.wav-c4557397ffe04f9242c18ed2ff7db047.sample"
+
+[deps]
+
+source_file="res://Sounds/Music/[ACTION Epic Fight] Unrecord.wav"
+dest_files=["res://.godot/imported/[ACTION Epic Fight] Unrecord.wav-c4557397ffe04f9242c18ed2ff7db047.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

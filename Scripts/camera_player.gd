@@ -10,7 +10,6 @@ func update_camera_limits() -> void:
 	var shape := camera_limite.shape as RectangleShape2D
 
 	if shape == null:
-		push_error("CameraLimite doit utiliser un RectangleShape2D.")
 		return
 
 	var center: Vector2 = camera_limite.global_position

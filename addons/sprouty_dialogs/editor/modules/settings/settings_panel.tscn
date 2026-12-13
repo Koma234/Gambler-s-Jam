@@ -2,11 +2,14 @@
 
 [ext_resource type="Theme" uid="uid://q74awv67f4ih" path="res://addons/sprouty_dialogs/editor/theme/sprouty_dialogs_theme.tres" id="1_r0mi1"]
 [ext_resource type="PackedScene" uid="uid://bk5rchg4mt0js" path="res://addons/sprouty_dialogs/editor/modules/settings/translation_settings.tscn" id="2_g62sc"]
+[ext_resource type="Texture2D" uid="uid://t7ujqvnbwl36" path="res://addons/sprouty_dialogs/editor/icons/settings.svg" id="2_iyt2q"]
 [ext_resource type="Script" uid="uid://cmlad7vuvr5on" path="res://addons/sprouty_dialogs/editor/modules/settings/scripts/settings_panel.gd" id="2_yfqmm"]
 [ext_resource type="PackedScene" uid="uid://bbabgt3yvpmw5" path="res://addons/sprouty_dialogs/editor/modules/settings/general_settings.tscn" id="3_mtbo4"]
+[ext_resource type="Texture2D" uid="uid://bwd3ahxy81rbk" path="res://addons/sprouty_dialogs/editor/icons/text_editor/text.svg" id="3_vspos"]
 [ext_resource type="PackedScene" uid="uid://ryk2rxuf4sbx" path="res://addons/sprouty_dialogs/editor/modules/settings/text_settings.tscn" id="4_mtbo4"]
+[ext_resource type="Texture2D" uid="uid://djj6crqjqkqpu" path="res://addons/sprouty_dialogs/editor/icons/translation.svg" id="4_tgk3b"]
 
-[node name="SettingsPanel" type="TabContainer"]
+[node name="SettingsPanel" type="TabContainer" unique_id=481504147]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,30 +17,33 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_r0mi1")
 current_tab = 0
+tab_0/icon = ExtResource("2_iyt2q")
+tab_1/icon = ExtResource("3_vspos")
+tab_2/icon = ExtResource("4_tgk3b")
 script = ExtResource("2_yfqmm")
 
-[node name="General" type="TabBar" parent="."]
+[node name="General" type="TabBar" parent="." unique_id=130458532]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="GeneralSettings" parent="General" instance=ExtResource("3_mtbo4")]
+[node name="GeneralSettings" parent="General" unique_id=1202426134 instance=ExtResource("3_mtbo4")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Text" type="TabBar" parent="."]
+[node name="Text" type="TabBar" parent="." unique_id=905486169]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="TextSettings" parent="Text" instance=ExtResource("4_mtbo4")]
+[node name="TextSettings" parent="Text" unique_id=1455347118 instance=ExtResource("4_mtbo4")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Translation" type="TabBar" parent="."]
+[node name="Translation" type="TabBar" parent="." unique_id=838992918]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="TranslationSettings" parent="Translation" instance=ExtResource("2_g62sc")]
+[node name="TranslationSettings" parent="Translation" unique_id=1743865582 instance=ExtResource("2_g62sc")]
 unique_name_in_owner = true
 layout_mode = 1

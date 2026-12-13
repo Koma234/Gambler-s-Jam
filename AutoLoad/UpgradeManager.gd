@@ -17,7 +17,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+30 PV maximum",
 		"stat": "max_health",
 		"amount": 30.0,
-		"color": Color("#A5B5C5")
+		"color": Color("#A5B5C5"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_HP_Health_Heart_Small.png")
 	},
 	{
 		"id": "damage",
@@ -26,7 +27,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+25% de dégâts",
 		"stat": "damage",
 		"amount": 0.25,
-		"color": Color("#479BFF")
+		"color": Color("#479BFF"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Strength_Fist_Melee_Attack.png")
 	},
 	{
 		"id": "speed",
@@ -35,7 +37,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+10% de vitesse",
 		"stat": "speed",
 		"amount": 0.10,
-		"color": Color("#55E58A")
+		"color": Color("#55E58A"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Dexterity_Agility_Boots_Movement_Speed.png")
 	},
 	{
 		"id": "max_hp_2",
@@ -44,7 +47,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+60 PV maximum",
 		"stat": "max_health",
 		"amount": 60.0,
-		"color": Color("#C66AFF")
+		"color": Color("#C66AFF"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_HP_Health_Heart_Small.png")
 	},
 	{
 		"id": "damage_2",
@@ -53,7 +57,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+50% de dégâts",
 		"stat": "damage",
 		"amount": 0.50,
-		"color": Color("#FFC34D")
+		"color": Color("#FFC34D"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Strength_Fist_Melee_Attack.png")
 	},
 	{
 		"id": "attaque_speed",
@@ -62,7 +67,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+25% de cadence de tir",
 		"stat": "fire_rate",
 		"amount": 0.25,
-		"color": Color("#FF6B6B")
+		"color": Color("#FF6B6B"),
+		"icon": preload("res://Sprites/Icons/RPG_Spell_Skill_Magic_Ice_Hailstorm_Blizzard_Frost.png")
 	},
 	{
 		"id": "xp_boost",
@@ -71,7 +77,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+25% d'XP gagnée",
 		"stat": "xp_gain",
 		"amount": 0.25,
-		"color": Color("#FFD166")
+		"color": Color("#FFD166"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Intelligence_Intellect_Brain_Wisdom_Thinking_IQ.png")
 	},
 	{
 		"id": "range",
@@ -80,7 +87,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+75 de portée",
 		"stat": "attack_range",
 		"amount": 75.0,
-		"color": Color("#55D6FF")
+		"color": Color("#55D6FF"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Accuracy_Ranged_Target.png")
 	},
 	{
 		"id": "magnet",
@@ -89,7 +97,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+50% de portée de collecte",
 		"stat": "xp_pickup",
 		"amount": 0.50,
-		"color": Color("#55E5D5")
+		"color": Color("#55E5D5"),
+		"icon": preload("res://Sprites/Icons/RPG_Stat_Magnetism.png")
 	},
 	{
 		"id": "double_shot",
@@ -98,7 +107,8 @@ var all_cards: Array[Dictionary] = [
 		"description": "+1 projectile simultané",
 		"stat": "projectile_count",
 		"amount": 1.0,
-		"color": Color("#C66AFF")
+		"color": Color("#C66AFF"),
+		"icon": preload("res://Sprites/Icons/RPG_Skill_Multishot_Arrows_Ranged_Attack.png")
 	},
 	{
 		"id": "triple_shot",
@@ -107,7 +117,38 @@ var all_cards: Array[Dictionary] = [
 		"description": "+2 projectiles simultanés",
 		"stat": "projectile_count",
 		"amount": 2.0,
-		"color": Color("#FFC34D")
+		"color": Color("#FFC34D"),
+		"icon": preload("res://Sprites/Icons/RPG_Skill_Multishot_Arrows_Ranged_Attack.png")
+	},
+	{
+		"id": "ricochet",
+		"name": "Balle rebondissante",
+		"rarity": "Épique",
+		"description": "+1 ricochet par projectile",
+		"stat": "ricochet",
+		"amount": 1.0,
+		"color": Color("#C66AFF"),
+		"icon": preload("res://Sprites/Icons/Ricochet.png")
+		},
+		{
+		"id": "pierce",
+		"name": "Munitions perforantes",
+		"rarity": "Épique",
+		"description": "+1 transpercement par projectile",
+		"stat": "pierce",
+		"amount": 1.0,
+		"color": Color("#55D6FF"),
+		"icon": preload("res://Sprites/Icons/piercing.png")
+		},
+	{
+		"id": "omnivampirism",
+		"name": "Omnivampirisme",
+		"rarity": "Épique",
+		"description": "Récupère 3% des dégâts infligés en PV",
+		"stat": "omnivampirism",
+		"amount": 0.03,
+		"color": Color("#FF647C"),
+		"icon": preload("res://Sprites/Icons/RPG_Skill_Teeth_Fangs_Bite_Beast_Vampire_Blood_Leech_Damage.png")
 	}
 ]
 

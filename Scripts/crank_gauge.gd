@@ -14,6 +14,7 @@ var fill_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	CrankManager.combo_changed.connect(_on_combo_changed)
 
 	add_to_group("crank_gauge")
 	CrankManager.crank_changed.connect(set_crank)
@@ -89,6 +90,8 @@ func _update_shader() -> void:
 
 	if crank_value >= MAX_CRANK:
 		crank_label.text = "CRANKED TO 11"
+	elif CrankManager.combo > 0:
+		crank_label.text = "COMBO x%.1f" % CrankManager.get_combo_multiplier()
 	else:
 		crank_label.text = "CRANK"
 
@@ -101,3 +104,9 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("ui_down"):
 		set_crank(maxf(target_value - 1.0, 0.0))
+
+func _on_combo_changed(combo: int, multiplier: float) -> void:
+	if combo <= 0:
+		crank_label.text = "CRANK"
+	else:
+		crank_label.text = "COMBO x%.1f" % multiplier

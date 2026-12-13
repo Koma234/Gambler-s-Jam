@@ -34,7 +34,7 @@ corner_detail = 5
 [node name="JumpToNode" type="GraphNode" unique_id=769019640]
 custom_minimum_size = Vector2(200, 0)
 offset_right = 229.0
-offset_bottom = 122.0
+offset_bottom = 113.0
 theme = ExtResource("1_theme")
 theme_override_styles/titlebar = SubResource("StyleBoxFlat_uqmym")
 theme_override_styles/titlebar_selected = SubResource("StyleBoxFlat_m57uy")

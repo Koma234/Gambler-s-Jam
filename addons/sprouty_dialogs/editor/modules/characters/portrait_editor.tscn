@@ -8,7 +8,7 @@
 [ext_resource type="StyleBox" uid="uid://cwh6vwdo54x1s" path="res://addons/sprouty_dialogs/editor/theme/expander_subpanel_highlight.tres" id="5_mmsn6"]
 [ext_resource type="Script" uid="uid://c2edhclmccghs" path="res://addons/sprouty_dialogs/editor/modules/characters/scripts/portrait_transform_settings.gd" id="7_nwebi"]
 
-[sub_resource type="DPITexture" id="DPITexture_al6eg"]
+[sub_resource type="DPITexture" id="DPITexture_mxuji"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
 "
 
@@ -28,8 +28,8 @@ expand_mode = 3
 stretch_mode = 3
 
 [node name="PortraitName" type="Label" parent="Title" unique_id=1388123118]
-layout_mode = 2
 auto_translate_mode = 2
+layout_mode = 2
 theme_type_variation = &"HeaderMedium"
 text = "New Portrait"
 
@@ -57,11 +57,11 @@ text = "Portrait Preview"
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Reload scene"
-icon = SubResource("DPITexture_al6eg")
+icon = SubResource("DPITexture_mxuji")
 
 [node name="PreviewPanel" type="Panel" parent="Container/PortraitPreview" unique_id=2074560548]
-clip_contents = true
 custom_minimum_size = Vector2(0, 100)
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -102,7 +102,7 @@ offset_right = 8.0
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("DPITexture_al6eg")
+texture = SubResource("DPITexture_mxuji")
 stretch_mode = 3
 
 [node name="PortraitSettings" type="ScrollContainer" parent="Container" unique_id=2074133931]
@@ -230,7 +230,7 @@ allow_greater = true
 layout_mode = 2
 toggle_mode = true
 button_pressed = true
-icon = SubResource("DPITexture_al6eg")
+icon = SubResource("DPITexture_mxuji")
 flat = true
 
 [node name="---" type="HSeparator" parent="Container/PortraitSettings/Container/TransformSettings/Container" unique_id=1057602447]

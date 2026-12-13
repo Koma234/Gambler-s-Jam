@@ -52,4 +52,8 @@ func _advance_level() -> void:
 
 	level_up.emit(current_level)
 
-	print("LEVEL UP ! Niveau ", current_level)
+func reset_run() -> void:
+	current_xp = 0
+	current_level = 1
+	xp_to_next_level = 100
+	xp_multiplier = 1.2

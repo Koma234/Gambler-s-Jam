@@ -29,7 +29,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="CustomNode" type="GraphNode"]
+[node name="CustomNode" type="GraphNode" unique_id=2139126989]
 custom_minimum_size = Vector2(200, 0)
 offset_right = 200.0
 offset_bottom = 155.0
@@ -51,7 +51,7 @@ script = ExtResource("2_0v1xp")
 node_color = Color(0.7854326, 0.10140889, 0.09717562, 1)
 node_icon = ExtResource("3_ym2dh")
 
-[node name="TextInput" type="TextEdit" parent="."]
+[node name="TextInput" type="TextEdit" parent="." unique_id=1203162535]
 custom_minimum_size = Vector2(150, 100)
 layout_mode = 2
 size_flags_vertical = 3

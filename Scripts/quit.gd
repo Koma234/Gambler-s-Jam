@@ -57,6 +57,8 @@ func play_entrance() -> void:
 
 
 func _on_mouse_entered() -> void:
+	$"../../Pop".pitch_scale = randf_range(0.9, 1.1)
+	$"../../Pop".play()
 	animate_button(
 		original_scale * hover_scale,
 		original_position + Vector2(0, -hover_offset),

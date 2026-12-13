@@ -116,8 +116,8 @@ layout_mode = 2
 
 [node name="CharacterButton" type="Button" parent="CharacterContainer/Content/CharacterFieldContainer" unique_id=1724001864]
 unique_name_in_owner = true
-layout_mode = 2
 auto_translate_mode = 2
+layout_mode = 2
 size_flags_horizontal = 3
 disabled = true
 text = "(No one)"
@@ -132,8 +132,8 @@ text = "Portrait"
 
 [node name="PortraitSelect" type="OptionButton" parent="CharacterContainer/Content/PortraitContainer" unique_id=480226487]
 unique_name_in_owner = true
-layout_mode = 2
 auto_translate_mode = 2
+layout_mode = 2
 selected = 0
 fit_to_longest_item = false
 item_count = 1
@@ -157,20 +157,21 @@ text = "Dialogue"
 
 [node name="DefaultLocaleLabel" type="Label" parent="DialogContainer/DialogHeader" unique_id=1048555993]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("1_05qy5")
 theme_type_variation = &"LocaleLabel"
-text = "(en)"
+text = "()"
 horizontal_alignment = 2
 
 [node name="DefaultTextBox" parent="DialogContainer" unique_id=1603816638 instance=ExtResource("6_2llfw")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
 [node name="Translations" parent="DialogContainer" unique_id=539293577 instance=ExtResource("5_kt63k")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="DialogContainer" unique_id=542190965]

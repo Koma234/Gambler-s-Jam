@@ -21,16 +21,19 @@ signal hit_player
 @export var attack_cooldown: float = 1.0
 
 @export_category("CRANK")
-@export var crank_reward: float = 0.35
+@export var crank_reward: float = 0.20
 
 var base_health: int
 var base_speed: float
+var is_attacking: bool = false
 
 var can_attack: bool = true
 
 var is_dead: bool = false
 var entered: bool = false
 var direction: Vector2
+
+var current_animation: String = ""
 
 enum EnemyBehavior {
 	HUNTER,
@@ -91,6 +94,8 @@ func _physics_process(delta: float) -> void:
 	if not entered:
 		velocity = direction * speed
 		move_and_slide()
+		update_animation()
+		update_sprite_direction()
 		return
 
 	match behavior:
@@ -104,9 +109,14 @@ func _physics_process(delta: float) -> void:
 			update_charger(delta)
 
 	move_and_slide()
+	
+	update_animation()
+	update_sprite_direction()
 
 
 func take_damage(amount: int) -> void:
+	$hit.pitch_scale = randf_range(0.9, 1.1)
+	$hit.play()
 	if is_dead:
 		return
 
@@ -157,7 +167,7 @@ func _finish_death() -> void:
 		var orb = xp_orb_scene.instantiate()
 		get_tree().current_scene.add_child(orb)
 		orb.global_position = global_position
-		orb.xp_amount = xp_drop_amount
+		orb.xp_amount = CrankManager.get_enemy_xp_amount(xp_drop_amount)
 	else:
 		push_warning("Aucune scène XP Orb assignée à cet ennemi !")
 
@@ -193,14 +203,20 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 	if body == player:
 		hit_player.emit()
+
 	if body.is_in_group("player"):
 		if can_attack:
-			body.take_damage(contact_damage)
 			can_attack = false
+
+			# Lancer l'animation d'attaque
+			play_attack_animation()
+
+			body.take_damage(contact_damage)
 
 			await get_tree().create_timer(attack_cooldown).timeout
 
-			can_attack = true
+			if is_instance_valid(self) and not is_dead:
+				can_attack = true
 
 func apply_crank_difficulty(health_multiplier: float, speed_multiplier: float) -> void:
 	health = maxi(1, roundi(base_health * health_multiplier))
@@ -283,6 +299,7 @@ func update_charger(delta: float) -> void:
 				behavior_timer = 0.55
 
 		ChargeState.DASHING:
+			direction = charge_direction
 			velocity = charge_direction * speed * charge_speed_multiplier
 
 			if behavior_timer <= 0.0:
@@ -295,3 +312,41 @@ func update_charger(delta: float) -> void:
 
 			if behavior_timer <= 0.0:
 				charge_state = ChargeState.APPROACH
+
+func update_animation() -> void:
+	if is_dead or is_attacking:
+		return
+
+	var animation_name := "Walk" if velocity.length_squared() > 1.0 else "Idle"
+
+	if current_animation != animation_name:
+		current_animation = animation_name
+		sprite.play(animation_name)
+
+func update_sprite_direction() -> void:
+	if not is_instance_valid(player):
+		return
+
+	var horizontal_direction := player.global_position.x - global_position.x
+
+	if behavior == EnemyBehavior.CHARGER and charge_state == ChargeState.DASHING:
+		horizontal_direction = charge_direction.x
+
+	if horizontal_direction > 1.0:
+		sprite.flip_h = true
+	elif horizontal_direction < -1.0:
+		sprite.flip_h = false
+
+func play_attack_animation() -> void:
+	if is_dead or is_attacking:
+		return
+
+	is_attacking = true
+	current_animation = "Attack"
+
+	sprite.play("Attack")
+
+	await sprite.animation_finished
+
+	if is_instance_valid(self) and not is_dead:
+		is_attacking = false

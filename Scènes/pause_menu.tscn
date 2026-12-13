@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://gfpaks1771l0"]
+
+[ext_resource type="Script" uid="uid://6tuvy8x4uksj" path="res://Scripts/pause_menu.gd" id="1_6ntih"]
+[ext_resource type="Shader" uid="uid://b2yolymy4t3nn" path="res://Shaders/Animal_Well_Background.gdshader" id="1_36ht2"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="1_nb6gw"]
+[ext_resource type="Texture2D" uid="uid://cm14gi8mwbbr6" path="res://Sprites/Backgrounds/Moody Teal and Purple Nebula.png" id="2_6ntih"]
+[ext_resource type="Shader" uid="uid://c0eipgw3lje3m" path="res://Shaders/CRT_effect_animal_well.gdshader" id="4_2jxqh"]
+[ext_resource type="PackedScene" uid="uid://eayr3bbgygw1" path="res://Scènes/settings.tscn" id="5_2jxqh"]
+[ext_resource type="Script" uid="uid://couri8l4w71e2" path="res://Scènes/resume.gd" id="5_a6gk3"]
+[ext_resource type="Script" uid="uid://dsthfp71ytugm" path="res://Scènes/settings.gd" id="6_2pkqg"]
+[ext_resource type="Script" uid="uid://b4j6pxhvybky6" path="res://Scènes/main_menu.gd" id="7_c66c5"]
+[ext_resource type="AudioStream" uid="uid://cltst61mtp7yv" path="res://Sounds/Bubble.mp3" id="10_v0qhp"]
+[ext_resource type="Shader" uid="uid://demkbbls7sa4q" path="res://Shaders/Light.gdshader" id="11_c66c5"]
+[ext_resource type="AudioStream" uid="uid://cxvsb0rxf3ayg" path="res://Sounds/Button.mp3" id="11_v0qhp"]
+[ext_resource type="Texture2D" uid="uid://bes26d2o1gq6r" path="res://Sprites/new_gradient_texture_2d.tres" id="12_v0qhp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brwan"]
+shader = ExtResource("1_36ht2")
+shader_parameter/time_speed = 1.0000000475
+shader_parameter/pixel_resolution = Vector2(480, 270)
+shader_parameter/pixel_strength = 1.0
+shader_parameter/distortion = 0.009
+shader_parameter/wave_strength = 0.05000000074506
+shader_parameter/chromatic_strength = 0.002
+shader_parameter/color_intensity = 1.25
+shader_parameter/contrast = 1.00000002375
+shader_parameter/brightness = 2.0
+shader_parameter/color1 = Color(0, 0.015, 0.08, 1)
+shader_parameter/color2 = Color(0, 0.65, 0.85, 1)
+shader_parameter/color3 = Color(0.55, 0.05, 0.75, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ci17c"]
+shader = ExtResource("4_2jxqh")
+shader_parameter/pixel_size = 1.0
+shader_parameter/darkness = 0.1
+shader_parameter/contrast = 1.25
+shader_parameter/saturation = 0.85
+shader_parameter/shadow_tint = Color(0.78, 0.86, 1, 1)
+shader_parameter/highlight_tint = Color(0.88, 1, 0.96, 1)
+shader_parameter/color_grading = 0.25
+shader_parameter/glow_strength = 0.8
+shader_parameter/glow_threshold = 0.65
+shader_parameter/glow_radius = 3.0
+shader_parameter/vignette_strength = 0.28
+shader_parameter/vignette_softness = 1.4
+shader_parameter/scanline_strength = 0.025
+shader_parameter/scanline_density = 2.0
+shader_parameter/chromatic_aberration = 0.25
+shader_parameter/dither_strength = 0.012
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xb6ca"]
+shader = ExtResource("11_c66c5")
+shader_parameter/light_count = 0
+shader_parameter/light_falloff = 0.0
+shader_parameter/apply_distance_fade = false
+shader_parameter/object_height = 0.0
+shader_parameter/shadows = true
+shader_parameter/soft_shadows = true
+shader_parameter/light_radius = 0.0
+shader_parameter/shadow_march_count = 0
+shader_parameter/shadow_march_min_step = 0.0
+shader_parameter/shadow_march_step_scale = 0.0
+shader_parameter/ambient_amount = 0.0
+shader_parameter/use_directional_light_as_ambient = false
+shader_parameter/ambient_occlusion = false
+shader_parameter/ao_step_count = 0
+shader_parameter/ao_step_size = 0.0
+shader_parameter/ao_influence = 0.0
+
+[node name="PauseMenu" type="Control" unique_id=940963049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6ntih")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1060662745]
+self_modulate = Color(1, 1, 1, 0.6666667)
+material = SubResource("ShaderMaterial_brwan")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6ntih")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect" unique_id=1722020448]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -168.0
+offset_top = 96.0
+offset_right = 176.0
+offset_bottom = 153.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("1_nb6gw")
+theme_override_font_sizes/normal_font_size = 64
+text = "Paused"
+fit_content = true
+
+[node name="Resume" type="Button" parent="TextureRect" unique_id=874636786]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -188.0
+offset_right = 189.0
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_nb6gw")
+theme_override_font_sizes/font_size = 64
+text = "Resume"
+script = ExtResource("5_a6gk3")
+
+[node name="Settings" type="Button" parent="TextureRect" unique_id=69995524]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -60.0
+offset_right = 239.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_nb6gw")
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+script = ExtResource("6_2pkqg")
+
+[node name="MainMenu" type="Button" parent="TextureRect" unique_id=556812335]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 60.0
+offset_right = 264.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_nb6gw")
+theme_override_font_sizes/font_size = 64
+text = "Main Menu"
+script = ExtResource("7_c66c5")
+
+[node name="SettingsMenu" parent="TextureRect" unique_id=1372146940 instance=ExtResource("5_2jxqh")]
+visible = false
+layout_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1475266289]
+material = SubResource("ShaderMaterial_ci17c")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="." unique_id=337988802]
+position = Vector2(488, 432)
+stream = ExtResource("10_v0qhp")
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=547621759]
+position = Vector2(488, 432)
+stream = ExtResource("11_v0qhp")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=235168751]
+material = SubResource("ShaderMaterial_xb6ca")
+position = Vector2(959.99994, 432)
+scale = Vector2(7.3656044, 10.170573)
+energy = 4.0
+texture = ExtResource("12_v0qhp")
+
+[connection signal="pressed" from="TextureRect/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="TextureRect/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="TextureRect/MainMenu" to="." method="_on_main_menu_pressed"]

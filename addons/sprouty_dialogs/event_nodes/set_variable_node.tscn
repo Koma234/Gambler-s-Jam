@@ -33,7 +33,7 @@ corner_detail = 5
 
 [node name="SetVariableNode" type="GraphNode" unique_id=2134358531]
 offset_right = 537.0
-offset_bottom = 95.0
+offset_bottom = 77.0
 theme = ExtResource("1_bouee")
 theme_override_styles/titlebar = SubResource("StyleBoxFlat_7i5mu")
 theme_override_styles/titlebar_selected = SubResource("StyleBoxFlat_chfaq")
@@ -54,8 +54,8 @@ node_icon = ExtResource("6_sx7hg")
 node_list_index = 4
 
 [node name="Container" type="HFlowContainer" parent="." unique_id=1557399764]
-layout_mode = 2
 auto_translate_mode = 2
+layout_mode = 2
 
 [node name="VarField" type="HBoxContainer" parent="Container" unique_id=622897151]
 layout_mode = 2

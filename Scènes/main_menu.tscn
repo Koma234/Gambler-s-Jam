@@ -1,36 +1,80 @@
-[gd_scene format=3 uid="uid://bmlka77bfhfpd"]
+[gd_scene format=4 uid="uid://bmlka77bfhfpd"]
 
 [ext_resource type="Script" uid="uid://bsm4mjf12bd64" path="res://Scripts/main_menu.gd" id="1_ipk1v"]
+[ext_resource type="Shader" uid="uid://b2yolymy4t3nn" path="res://Shaders/Animal_Well_Background.gdshader" id="2_m3206"]
 [ext_resource type="Shader" uid="uid://c0eipgw3lje3m" path="res://Shaders/CRT_effect_animal_well.gdshader" id="2_t3k67"]
-[ext_resource type="Shader" uid="uid://rstsvm88wyk7" path="res://Shaders/BackGround_Noise.gdshader" id="2_wauu2"]
+[ext_resource type="Texture2D" uid="uid://1n3nqexcwntk" path="res://Sprites/Backgrounds/Pixelated Teal and Purple Nebula.png" id="3_uth21"]
 [ext_resource type="Script" uid="uid://binpwhpnsc04o" path="res://Scripts/play.gd" id="4_m3206"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="4_wyxpw"]
 [ext_resource type="Script" uid="uid://pi38hlpogmdc" path="res://Scripts/settings.gd" id="5_8f8hl"]
 [ext_resource type="Script" uid="uid://yrlc50l6lgo0" path="res://Scripts/quit.gd" id="6_uth21"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_m3206"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8y7ps"]
-noise = SubResource("FastNoiseLite_m3206")
+[ext_resource type="Shader" uid="uid://demkbbls7sa4q" path="res://Shaders/Light.gdshader" id="7_uth21"]
+[ext_resource type="PackedScene" uid="uid://eayr3bbgygw1" path="res://Scènes/settings.tscn" id="8_wyxpw"]
+[ext_resource type="AudioStream" uid="uid://cltst61mtp7yv" path="res://Sounds/Bubble.mp3" id="11_2xa0f"]
+[ext_resource type="AudioStream" uid="uid://d1omwxmocrt02" path="res://Sounds/Music/[GOOD VIBE Happy Pop] Partycles.wav" id="12_w8siu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_voj6n"]
-shader = ExtResource("2_wauu2")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_8y7ps")
-shader_parameter/noise_scale = 0.50000002049012
-shader_parameter/noise_contrast = 1.5
-shader_parameter/noise_offset = 0.0
-shader_parameter/animation_speed = 0.08
-shader_parameter/movement_direction = Vector2(0.1, 0.05)
-shader_parameter/color_1 = Color(0.003, 0.006, 0.012, 1)
-shader_parameter/color_2 = Color(0.008, 0.025, 0.045, 1)
-shader_parameter/color_3 = Color(0.015, 0.075, 0.105, 1)
-shader_parameter/color_4 = Color(0.035, 0.19, 0.21, 1)
-shader_parameter/color_5 = Color(0.12, 0.34, 0.32, 1)
-shader_parameter/threshold_1 = 0.2
-shader_parameter/threshold_2 = 0.4
-shader_parameter/threshold_3 = 0.6
-shader_parameter/threshold_4 = 0.8
-shader_parameter/color_smoothness = 0.30000001192093
+shader = ExtResource("2_m3206")
+shader_parameter/time_speed = 1.0
+shader_parameter/pixel_resolution = Vector2(480, 270)
+shader_parameter/pixel_strength = 1.0
+shader_parameter/distortion = 0.0250000011875
+shader_parameter/wave_strength = 0.006
+shader_parameter/chromatic_strength = 0.002
+shader_parameter/color_intensity = 1.25
+shader_parameter/contrast = 1.15
 shader_parameter/brightness = 1.50000007125
+shader_parameter/color1 = Color(0.288518, 0.28851798, 0.28851798, 1)
+shader_parameter/color2 = Color(0, 1, 1, 1)
+shader_parameter/color3 = Color(0.55, 0.05, 0.75, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3206"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f8hl"]
+shader = ExtResource("7_uth21")
+shader_parameter/light_count = 0
+shader_parameter/light_falloff = 0.0
+shader_parameter/apply_distance_fade = false
+shader_parameter/object_height = 0.0
+shader_parameter/shadows = false
+shader_parameter/soft_shadows = false
+shader_parameter/light_radius = 0.0
+shader_parameter/shadow_march_count = 0
+shader_parameter/shadow_march_min_step = 0.0
+shader_parameter/shadow_march_step_scale = 0.0
+shader_parameter/ambient_amount = 0.0
+shader_parameter/use_directional_light_as_ambient = false
+shader_parameter/ambient_occlusion = false
+shader_parameter/ao_step_count = 0
+shader_parameter/ao_step_size = 0.0
+shader_parameter/ao_influence = 0.0
+
+[sub_resource type="Gradient" id="Gradient_3f5fy"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2xa0f"]
+gradient = SubResource("Gradient_3f5fy")
+width = 600
+height = 600
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_w8siu"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uth21"]
+gradient = SubResource("Gradient_w8siu")
+width = 600
+height = 600
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mse78"]
 shader = ExtResource("2_t3k67")
@@ -51,6 +95,9 @@ shader_parameter/scanline_density = 2.0
 shader_parameter/chromatic_aberration = 0.25
 shader_parameter/dither_strength = 0.012
 
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_xb6ca"]
+data = PackedByteArray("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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7YETpARHdFUn7OEh4O0NJP2cGD0T8LR+ssMaooQVjtaewlFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EET2A3CoBMnyTwgqDmCY9GQsAUHgDRyVgAAgKwHkurAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sgZPkAAfseR2ZsoAAGgAjlwAAAAtQzGJjRAAAAAD/DAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==")
+
 [node name="Main_Menu" type="Control" unique_id=459411052]
 layout_mode = 3
 anchors_preset = 15
@@ -60,7 +107,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ipk1v")
 
-[node name="TextureRect" type="ColorRect" parent="." unique_id=408248371]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1077947902]
 material = SubResource("ShaderMaterial_voj6n")
 layout_mode = 1
 anchors_preset = 15
@@ -68,15 +115,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_uth21")
 
 [node name="Title" type="RichTextLabel" parent="TextureRect" unique_id=326521997]
 layout_mode = 0
-offset_right = 960.0
-offset_bottom = 175.0
+offset_left = 244.0
+offset_top = 134.0
+offset_right = 1589.0
+offset_bottom = 362.0
 size_flags_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_wyxpw")
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
-text = "Title"
+text = "Overdrive 11"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -89,6 +140,7 @@ offset_top = 472.0
 offset_right = 762.0
 offset_bottom = 568.0
 theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_m3206")
 text = "Play"
 script = ExtResource("4_m3206")
 
@@ -99,6 +151,7 @@ offset_top = 588.0
 offset_right = 762.0
 offset_bottom = 684.0
 theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_m3206")
 text = "Settings"
 script = ExtResource("5_8f8hl")
 
@@ -110,9 +163,35 @@ offset_right = 762.0
 offset_bottom = 800.0
 theme_override_colors/font_color = Color(0.52026945, 1.4980697e-06, 3.3691526e-07, 1)
 theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_m3206")
 text = "Quit
 "
 script = ExtResource("6_uth21")
+normal_color = Color(0.9192808, 4.47616e-06, 1.1551381e-06, 1)
+hover_color = Color(0.91764706, 0, 0, 1)
+
+[node name="SettingsMenu" parent="TextureRect" unique_id=365876655 instance=ExtResource("8_wyxpw")]
+visible = false
+layout_mode = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1847734047]
+material = SubResource("ShaderMaterial_8f8hl")
+position = Vector2(498, 603)
+color = Color(0.83889705, 0.83889705, 0.838897, 1)
+energy = 6.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_2xa0f")
+height = 1024.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1455816057]
+material = SubResource("ShaderMaterial_8f8hl")
+position = Vector2(1160.5, 230)
+scale = Vector2(2.6483333, 1)
+color = Color(0.83889705, 0.83889705, 0.838897, 1)
+energy = 6.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_uth21")
+height = 1024.0
 
 [node name="CRT" type="ColorRect" parent="." unique_id=1939985100]
 material = SubResource("ShaderMaterial_mse78")
@@ -120,14 +199,25 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = 2.0
-offset_right = 5.0
-offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Pop" type="AudioStreamPlayer2D" parent="." unique_id=135806717]
+stream = ExtResource("11_2xa0f")
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1624898160]
+position = Vector2(924, 530)
+stream = SubResource("AudioStreamMP3_xb6ca")
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1526520559]
+position = Vector2(924, 530)
+stream = ExtResource("12_w8siu")
+bus = &"Music"
+
 [connection signal="pressed" from="TextureRect/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="TextureRect/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="TextureRect/Quit" to="." method="_on_quit_pressed"]
+[connection signal="finished" from="Music" to="." method="_on_music_finished"]

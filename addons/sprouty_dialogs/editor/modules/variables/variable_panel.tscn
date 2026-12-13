@@ -7,7 +7,7 @@
 [ext_resource type="StyleBox" uid="uid://bhwywsg8px0ak" path="res://addons/sprouty_dialogs/editor/theme/panel_style.tres" id="4_q2qto"]
 [ext_resource type="Texture2D" uid="uid://tkq4pamepmr5" path="res://addons/sprouty_dialogs/editor/icons/interactable/collapse-down.svg" id="5_qbyon"]
 
-[sub_resource type="DPITexture" id="DPITexture_q2qto"]
+[sub_resource type="DPITexture" id="DPITexture_mxuji"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
 "
 
@@ -42,14 +42,14 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Search variables..."
-right_icon = SubResource("DPITexture_q2qto")
+right_icon = SubResource("DPITexture_mxuji")
 
 [node name="AddVarButton" type="Button" parent="VariableEditor/Container/TopBar" unique_id=357818583]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Add a new variable"
-icon = SubResource("DPITexture_q2qto")
+icon = SubResource("DPITexture_mxuji")
 icon_alignment = 2
 
 [node name="AddGroupButton" type="Button" parent="VariableEditor/Container/TopBar" unique_id=1558210976]
@@ -57,7 +57,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Add a new group"
-icon = SubResource("DPITexture_q2qto")
+icon = SubResource("DPITexture_mxuji")
 icon_alignment = 2
 
 [node name="SaveButton" type="Button" parent="VariableEditor/Container/TopBar" unique_id=1858109038]
@@ -65,7 +65,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Save variables"
-icon = SubResource("DPITexture_q2qto")
+icon = SubResource("DPITexture_mxuji")
 
 [node name="VariablePanel" type="Panel" parent="VariableEditor/Container" unique_id=1087623103]
 layout_mode = 2
@@ -120,7 +120,6 @@ size_flags_vertical = 3
 
 [node name="EmptyLabel" type="Label" parent="VariableEditor/Container/VariablePanel/Container/ScrollContainer/VariableContainer" unique_id=13799763]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
@@ -137,7 +136,7 @@ All variables and groups inside will be removed."
 [node name="TextEditor" parent="." unique_id=981435482 instance=ExtResource("4_l4246")]
 layout_mode = 2
 
-[node name="CloseButton" parent="TextEditor/Container/Toolbar" parent_id_path=PackedInt32Array(981435482, 1049199348) index="0" unique_id=1342722888]
+[node name="CloseButton" parent="TextEditor/Container/Toolbar" parent_id_path=PackedInt32Array(981435482, 987734634) index="0" unique_id=642974475]
 icon = ExtResource("5_qbyon")
 
 [editable path="TextEditor"]

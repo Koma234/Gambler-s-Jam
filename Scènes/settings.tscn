@@ -1,0 +1,420 @@
+[gd_scene format=3 uid="uid://eayr3bbgygw1"]
+
+[ext_resource type="Script" uid="uid://2qf5cmsra45o" path="res://Scripts/settings (2).gd" id="1_eqhtj"]
+[ext_resource type="Texture2D" uid="uid://cm14gi8mwbbr6" path="res://Sprites/Backgrounds/Moody Teal and Purple Nebula.png" id="2_2b00h"]
+[ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="2_i1pou"]
+[ext_resource type="Shader" uid="uid://c0eipgw3lje3m" path="res://Shaders/CRT_effect_animal_well.gdshader" id="6_y2gfi"]
+
+[sub_resource type="Shader" id="Shader_2b00h"]
+code = "
+shader_type canvas_item;
+
+uniform float time_speed : hint_range(0.0, 5.0) = 0.7;
+
+uniform vec2 pixel_resolution = vec2(480.0, 270.0);
+
+uniform float pixel_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float distortion : hint_range(0.0, 0.05) = 0.009;
+uniform float wave_strength : hint_range(0.0, 0.05) = 0.006;
+
+uniform float chromatic_strength : hint_range(0.0, 0.02) = 0.002;
+uniform float color_intensity : hint_range(0.0, 3.0) = 1.25;
+uniform float contrast : hint_range(0.5, 2.0) = 1.15;
+uniform float brightness : hint_range(0.0, 2.0) = 1.0;
+
+uniform vec3 color1 : source_color = vec3(0.0, 0.015, 0.08);
+uniform vec3 color2 : source_color = vec3(0.0, 0.65, 0.85);
+uniform vec3 color3 : source_color = vec3(0.55, 0.05, 0.75);
+
+vec2 pixelate(vec2 uv) {
+	vec2 pixel_uv = floor(uv * pixel_resolution) / pixel_resolution;
+	return mix(uv, pixel_uv, pixel_strength);
+}
+
+void fragment() {
+	float t = TIME * time_speed;
+
+	vec2 uv = UV;
+
+	// Ondulations organiques
+	float wave1 = sin(uv.y * 18.0 + t * 1.3);
+	float wave2 = cos(uv.x * 15.0 - t * 0.8);
+
+	uv.x += wave1 * wave_strength;
+	uv.y += wave2 * wave_strength * 0.5;
+
+	// Distorsion animée
+	float distortion_x = sin(uv.y * 35.0 + t * 1.7);
+	float distortion_y = cos(uv.x * 30.0 + t * 1.2);
+
+	uv += vec2(distortion_x, distortion_y) * distortion;
+
+	// Pixellisation
+	vec2 pixel_uv = pixelate(uv);
+
+	// Aberration chromatique
+	float red = texture(
+		TEXTURE,
+		pixel_uv + vec2(chromatic_strength, 0.0)
+	).r;
+
+	float green = texture(TEXTURE, pixel_uv).g;
+
+	float blue = texture(
+		TEXTURE,
+		pixel_uv - vec2(chromatic_strength, 0.0)
+	).b;
+
+	vec4 tex = texture(TEXTURE, pixel_uv);
+	vec3 result = vec3(red, green, blue);
+
+	// Color grading
+	float luminance = dot(result, vec3(0.299, 0.587, 0.114));
+
+	vec3 palette = mix(color1, color2, luminance);
+	palette = mix(palette, color3, smoothstep(0.35, 0.9, luminance));
+
+	result = mix(result, palette, 0.35 * color_intensity);
+
+	// Contraste et luminosité
+	result = (result - 0.5) * contrast + 0.5;
+	result *= brightness;
+
+	// Pulsation lumineuse discrète
+	float pulse = 1.0 + sin(t * 1.5) * 0.035;
+	result *= pulse;
+
+	COLOR = vec4(result, tex.a) * COLOR;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6s6u4"]
+shader = SubResource("Shader_2b00h")
+shader_parameter/time_speed = 0.7
+shader_parameter/pixel_resolution = Vector2(480, 270)
+shader_parameter/pixel_strength = 1.0
+shader_parameter/distortion = 0.05000000074506
+shader_parameter/wave_strength = 0.05000000074506
+shader_parameter/chromatic_strength = 0.002
+shader_parameter/color_intensity = 1.25
+shader_parameter/contrast = 1.15
+shader_parameter/brightness = 2.0
+shader_parameter/color1 = Color(0, 0.015, 0.08, 1)
+shader_parameter/color2 = Color(0, 0.65, 0.85, 1)
+shader_parameter/color3 = Color(0.55, 0.05, 0.75, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_eqhtj"]
+grow_begin = 300.0
+grow_end = 300.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_6s6u4"]
+color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2r5tm"]
+shader = ExtResource("6_y2gfi")
+shader_parameter/pixel_size = 1.0
+shader_parameter/darkness = 0.1
+shader_parameter/contrast = 1.25
+shader_parameter/saturation = 0.85
+shader_parameter/shadow_tint = Color(0.78, 0.86, 1, 1)
+shader_parameter/highlight_tint = Color(0.88, 1, 0.96, 1)
+shader_parameter/color_grading = 0.25
+shader_parameter/glow_strength = 0.8
+shader_parameter/glow_threshold = 0.65
+shader_parameter/glow_radius = 3.0
+shader_parameter/vignette_strength = 0.28
+shader_parameter/vignette_softness = 1.4
+shader_parameter/scanline_strength = 0.025
+shader_parameter/scanline_density = 2.0
+shader_parameter/chromatic_aberration = 0.25
+shader_parameter/dither_strength = 0.012
+
+[node name="SettingsMenu" type="Control" unique_id=1372146940]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eqhtj")
+
+[node name="Background" type="TextureRect" parent="." unique_id=187271077]
+texture_filter = 1
+material = SubResource("ShaderMaterial_6s6u4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2b00h")
+
+[node name="MainContainer" type="CenterContainer" parent="Background" unique_id=1902658946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="Background/MainContainer" unique_id=856652530]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="Background/MainContainer/SettingsPanel" unique_id=682864745]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1796278496]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/Header" unique_id=131181777]
+layout_mode = 2
+size_flags_horizontal = 22
+size_flags_vertical = 20
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+
+[node name="CloseButton" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/Header" unique_id=270068247]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Back"
+
+[node name="Separator" type="HSeparator" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=2094269148]
+custom_minimum_size = Vector2(3.985, 50)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_eqhtj")
+
+[node name="GameplaySection" type="VBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=2139432870]
+layout_mode = 2
+alignment = 1
+
+[node name="SectionTitle" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection" unique_id=53681377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Gameplay"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShowFPS" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection" unique_id=1225880195]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection/ShowFPS" unique_id=1305603119]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Show FPS"
+
+[node name="CheckButton" type="CheckButton" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection/ShowFPS" unique_id=1678102769]
+layout_mode = 2
+
+[node name="ShowDamageNumbers" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection" unique_id=1917315463]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection/ShowDamageNumbers" unique_id=173177733]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Show Damage"
+
+[node name="CheckButton" type="CheckButton" parent="Background/MainContainer/SettingsPanel/MainVBox/GameplaySection/ShowDamageNumbers" unique_id=1560876230]
+layout_mode = 2
+
+[node name="Separator2" type="HSeparator" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1769576643]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_6s6u4")
+
+[node name="AudioSection" type="VBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=135146075]
+layout_mode = 2
+
+[node name="SectionTitle" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection" unique_id=1868733843]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Sounds"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MasterVolume" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection" unique_id=1847806070]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/MasterVolume" unique_id=2023366052]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Master Volume"
+
+[node name="HSlider" type="HSlider" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/MasterVolume" unique_id=1301022685]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 9.035)
+
+[node name="MusicVolume" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection" unique_id=825770296]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/MusicVolume" unique_id=1585439158]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/MusicVolume" unique_id=369099616]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 9.035)
+
+[node name="SFXVolume" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection" unique_id=777133305]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/SFXVolume" unique_id=540549172]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "SFX Volum"
+
+[node name="HSlider" type="HSlider" parent="Background/MainContainer/SettingsPanel/MainVBox/AudioSection/SFXVolume" unique_id=340804675]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 9.035)
+
+[node name="Separator3" type="HSeparator" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1053527654]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ControlsSection" type="VBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1077992562]
+layout_mode = 2
+
+[node name="SectionTitle" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=483944295]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveUp" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=906948206]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveUp" unique_id=2092067361]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Move Up"
+
+[node name="Button" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveUp" unique_id=410097871]
+layout_mode = 2
+
+[node name="MoveDown" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=1812110203]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveDown" unique_id=852351341]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Move Down"
+
+[node name="Button" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveDown" unique_id=1640369452]
+layout_mode = 2
+
+[node name="MoveLeft" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=854467648]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveLeft" unique_id=674252083]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Move Left"
+
+[node name="Button" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveLeft" unique_id=142592655]
+layout_mode = 2
+
+[node name="MoveRight" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=1231549840]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveRight" unique_id=983717090]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Move Right"
+
+[node name="Button" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/MoveRight" unique_id=2092880351]
+layout_mode = 2
+
+[node name="Pause" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection" unique_id=445133771]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/Pause" unique_id=613478519]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Pause"
+
+[node name="Button" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/ControlsSection/Pause" unique_id=1551826365]
+layout_mode = 2
+
+[node name="Separator4" type="HSeparator" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=223484241]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="VideoSection" type="VBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1317722347]
+layout_mode = 2
+
+[node name="SectionTitle" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/VideoSection" unique_id=1388368213]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Video"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSync" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox/VideoSection" unique_id=269857463]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/MainContainer/SettingsPanel/MainVBox/VideoSection/VSync" unique_id=1958174476]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "VSync"
+
+[node name="CheckButton" type="CheckButton" parent="Background/MainContainer/SettingsPanel/MainVBox/VideoSection/VSync" unique_id=1642372264]
+layout_mode = 2
+
+[node name="Separator5" type="HSeparator" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=1470842357]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Background/MainContainer/SettingsPanel/MainVBox" unique_id=462509142]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/Footer" unique_id=1481461642]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Reset"
+
+[node name="ApplyButton" type="Button" parent="Background/MainContainer/SettingsPanel/MainVBox/Footer" unique_id=1750280849]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_i1pou")
+theme_override_font_sizes/font_size = 32
+text = "Apply"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=694766957]
+material = SubResource("ShaderMaterial_2r5tm")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

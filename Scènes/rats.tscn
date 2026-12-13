@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://bdwub28re081n"]
+
+[ext_resource type="Script" uid="uid://i60fy6vdp465" path="res://Scènes/rats.gd" id="1_nf07y"]
+[ext_resource type="PackedScene" uid="uid://cbxvojn5djh2w" path="res://Scènes/damage_number.tscn" id="2_ce1dx"]
+[ext_resource type="Texture2D" uid="uid://bdvw6cvqfumm6" path="res://Sprites/Monsters/Rat_Gray_Attack.png" id="2_dc418"]
+[ext_resource type="PackedScene" uid="uid://cgu3te8acf8x2" path="res://Scènes/xp_orb.tscn" id="2_pqr8o"]
+[ext_resource type="Texture2D" uid="uid://bhxfjprwqbl8i" path="res://Sprites/Monsters/Rat_Gray_Stand.png" id="3_ce1dx"]
+[ext_resource type="Shader" uid="uid://xunxt8h3acri" path="res://Shaders/Dissolve.gdshader" id="4_lkqvg"]
+[ext_resource type="Texture2D" uid="uid://1hbyafc4ofur" path="res://Sprites/Monsters/Rat_Gray_Walk.png" id="4_pqr8o"]
+[ext_resource type="Shader" uid="uid://t36qqovj5ahf" path="res://Shaders/Health_Bar_Ennemie.gdshader" id="5_lkqvg"]
+[ext_resource type="AudioStream" uid="uid://7yh7as6fnxaq" path="res://Sounds/ennemy_hit.mp3" id="9_lkqvg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bn5jh"]
+shader = ExtResource("4_lkqvg")
+shader_parameter/progress = 0.0
+shader_parameter/float_dist = 6.0
+shader_parameter/progress_rand_range = 50.0
+shader_parameter/texture_size = Vector2(1, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8j8o"]
+atlas = ExtResource("2_dc418")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yifk5"]
+atlas = ExtResource("2_dc418")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_675k7"]
+atlas = ExtResource("2_dc418")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gdkv"]
+atlas = ExtResource("2_dc418")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiusr"]
+atlas = ExtResource("2_dc418")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndmfo"]
+atlas = ExtResource("2_dc418")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beobh"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu5sq"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vop7f"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_keujw"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bec1u"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t6b5"]
+atlas = ExtResource("3_ce1dx")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p420"]
+atlas = ExtResource("4_pqr8o")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfqfk"]
+atlas = ExtResource("4_pqr8o")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1i2o"]
+atlas = ExtResource("4_pqr8o")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3pqe"]
+atlas = ExtResource("4_pqr8o")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dd6um"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8j8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yifk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_675k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gdkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiusr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndmfo")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beobh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu5sq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vop7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_keujw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bec1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t6b5")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p420")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfqfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1i2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3pqe")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i1iaf"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rlmdm"]
+radius = 22.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j6shk"]
+shader = ExtResource("5_lkqvg")
+shader_parameter/fill_amount = 1.0
+shader_parameter/animation_speed = 1.5
+shader_parameter/glow_intensity = 2.0
+shader_parameter/detail_intensity = 1.5
+shader_parameter/edge_intensity = 3.0
+shader_parameter/pulse_intensity = 0.12
+shader_parameter/dark_red = Color(0.12, 0.002, 0.012, 1)
+shader_parameter/blood_red = Color(0.75, 0.008, 0.035, 1)
+shader_parameter/bright_red = Color(1, 0.035, 0.07, 1)
+shader_parameter/hot_red = Color(1, 0.24, 0.16, 1)
+shader_parameter/white_hot = Color(1, 0.75, 0.62, 1)
+shader_parameter/empty_color = Color(0.018, 0.008, 0.016, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nf07y"]
+bg_color = Color(0.8784314, 0.023529412, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[node name="Rats" type="CharacterBody2D" unique_id=428487591]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("1_nf07y")
+max_health = 10
+xp_orb_scene = ExtResource("2_pqr8o")
+damage_number_scene = ExtResource("2_ce1dx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=907101994]
+material = SubResource("ShaderMaterial_bn5jh")
+sprite_frames = SubResource("SpriteFrames_dd6um")
+animation = &"Attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2026422758]
+position = Vector2(-1.1920929e-07, 11.999999)
+scale = Vector2(-0.6414049, 0.19375974)
+shape = SubResource("CircleShape2D_i1iaf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1067820817]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2081293222]
+position = Vector2(0, 12)
+scale = Vector2(1.1778386, 0.6327877)
+shape = SubResource("CircleShape2D_rlmdm")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1221465130]
+
+[node name="HealthBar_ennemie" type="ProgressBar" parent="." unique_id=28355432]
+material = SubResource("ShaderMaterial_j6shk")
+offset_left = -18.0
+offset_top = -1.0
+offset_right = 18.0
+offset_bottom = 5.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_nf07y")
+show_percentage = false
+
+[node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=1401923928]
+stream = ExtResource("9_lkqvg")
+volume_db = -10.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

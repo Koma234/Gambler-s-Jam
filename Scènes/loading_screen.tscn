@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cww16pua11h8"]
 
-[ext_resource type="Script" uid="uid://ccsk072swi540" path="res://loading_screen.gd" id="1_e0htp"]
+[ext_resource type="Script" uid="uid://ccsk072swi540" path="res://Scripts/loading_screen.gd" id="1_e0htp"]
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=1568340707]
 script = ExtResource("1_e0htp")

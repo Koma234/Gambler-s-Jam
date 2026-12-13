@@ -15,7 +15,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uexgy"]
 
-[sub_resource type="DPITexture" id="DPITexture_lvb0l"]
+[sub_resource type="DPITexture" id="DPITexture_mxuji"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
 "
 
@@ -98,7 +98,7 @@ tooltip_text = "Save current file"
 theme_override_styles/normal = SubResource("StyleBoxEmpty_uexgy")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_uexgy")
 disabled = true
-icon = SubResource("DPITexture_lvb0l")
+icon = SubResource("DPITexture_mxuji")
 
 [node name="FileList" type="VBoxContainer" parent="ContentContainer/Container/FileManager" unique_id=200220843]
 layout_mode = 2
@@ -110,7 +110,7 @@ layout_mode = 2
 placeholder_text = "Search files..."
 caret_blink = true
 caret_blink_interval = 0.5
-right_icon = SubResource("DPITexture_lvb0l")
+right_icon = SubResource("DPITexture_mxuji")
 
 [node name="FileItemList" type="ItemList" parent="ContentContainer/Container/FileManager/FileList" unique_id=55579572]
 custom_minimum_size = Vector2(0, 100)
@@ -149,31 +149,31 @@ oversampling_override = 1.0
 size = Vector2i(117, 209)
 item_count = 10
 item_0/text = "Save"
-item_0/icon = SubResource("DPITexture_lvb0l")
+item_0/icon = SubResource("DPITexture_mxuji")
 item_0/id = 0
 item_1/text = "Save As..."
-item_1/icon = SubResource("DPITexture_lvb0l")
+item_1/icon = SubResource("DPITexture_mxuji")
 item_1/id = 1
 item_2/id = 2
 item_2/separator = true
 item_3/text = "Rename..."
-item_3/icon = SubResource("DPITexture_lvb0l")
+item_3/icon = SubResource("DPITexture_mxuji")
 item_3/id = 3
 item_4/id = 4
 item_4/separator = true
 item_5/text = "Reload"
-item_5/icon = SubResource("DPITexture_lvb0l")
+item_5/icon = SubResource("DPITexture_mxuji")
 item_5/id = 5
 item_6/text = "Reload All"
-item_6/icon = SubResource("DPITexture_lvb0l")
+item_6/icon = SubResource("DPITexture_mxuji")
 item_6/id = 6
 item_7/id = 7
 item_7/separator = true
 item_8/text = "Close"
-item_8/icon = SubResource("DPITexture_lvb0l")
+item_8/icon = SubResource("DPITexture_mxuji")
 item_8/id = 8
 item_9/text = "Close All"
-item_9/icon = SubResource("DPITexture_lvb0l")
+item_9/icon = SubResource("DPITexture_mxuji")
 item_9/id = 9
 
 [node name="ConfirmCloseFiles" type="AcceptDialog" parent="ContentContainer/Container/FileManager/PopupDialogs" unique_id=1858451831]

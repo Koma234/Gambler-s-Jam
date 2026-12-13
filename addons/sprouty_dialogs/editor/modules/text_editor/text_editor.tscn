@@ -51,8 +51,8 @@
 
 [node name="TextEditor" type="Panel" unique_id=127714272]
 visible = false
-clip_contents = true
 custom_minimum_size = Vector2(500, 0)
+clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

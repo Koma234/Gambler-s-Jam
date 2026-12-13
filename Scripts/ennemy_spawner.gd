@@ -5,6 +5,8 @@ signal hit_p
 
 @export_category("Spawner")
 @export var mushroom_scene: PackedScene
+@export var rat_scene: PackedScene
+@export var rat_spawn_chance: float = 0.25
 @export var spawn_timer: Timer
 
 @export_category("Apparition")
@@ -105,21 +107,32 @@ func _on_timer_timeout() -> void:
 
 
 func spawn_enemy(spawn_position: Vector2) -> void:
-	var mushroom: CharacterBody2D = mushroom_scene.instantiate() as CharacterBody2D
+	var enemy_scene: PackedScene
 
-	if mushroom == null:
+	# Choix aléatoire du monstre
+	if rat_scene and randf() < rat_spawn_chance:
+		enemy_scene = rat_scene
+	else:
+		enemy_scene = mushroom_scene
+
+	if not enemy_scene:
 		return
 
-	get_tree().current_scene.add_child(mushroom)
+	var enemy: CharacterBody2D = enemy_scene.instantiate() as CharacterBody2D
 
-	mushroom.global_position = spawn_position
+	if enemy == null:
+		return
 
-	mushroom.apply_crank_difficulty(
+	get_tree().current_scene.add_child(enemy)
+
+	enemy.global_position = spawn_position
+
+	enemy.apply_crank_difficulty(
 		CrankManager.get_enemy_health_multiplier(),
 		CrankManager.get_enemy_speed_multiplier()
 	)
 
-	mushroom.hit_player.connect(hit)
+	enemy.hit_player.connect(hit)
 
 
 func get_spawn_position() -> Vector2:

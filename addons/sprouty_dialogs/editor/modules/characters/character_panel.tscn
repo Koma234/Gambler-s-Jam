@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://d0gf52rcd1hn"]
+[gd_scene format=3 uid="uid://d0gf52rcd1hn"]
 
 [ext_resource type="StyleBox" uid="uid://dfa36wxs72oc0" path="res://addons/sprouty_dialogs/editor/theme/empty_panel.tres" id="2_4ylhb"]
 [ext_resource type="Script" uid="uid://tonah5sswtmp" path="res://addons/sprouty_dialogs/editor/modules/characters/scripts/character_panel.gd" id="2_8cc8c"]
@@ -10,11 +10,11 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ceujg"]
 
-[sub_resource type="DPITexture" id="DPITexture_q6lul"]
+[sub_resource type="DPITexture" id="DPITexture_mxuji"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
 "
 
-[node name="CharacterPanel" type="PanelContainer"]
+[node name="CharacterPanel" type="PanelContainer" unique_id=845208794]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,13 +23,12 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_7lnmp")
 script = ExtResource("2_8cc8c")
 
-[node name="StartPanel" type="Panel" parent="."]
-visible = false
+[node name="StartPanel" type="Panel" parent="." unique_id=2051060841]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_5e2ss")
 
-[node name="Container" type="VBoxContainer" parent="StartPanel"]
+[node name="Container" type="VBoxContainer" parent="StartPanel" unique_id=571391647]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
 
-[node name="Label" type="RichTextLabel" parent="StartPanel/Container"]
+[node name="Label" type="RichTextLabel" parent="StartPanel/Container" unique_id=419517882]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ceujg")
 bbcode_enabled = true
@@ -56,25 +55,26 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="ButtonsContainer" type="HBoxContainer" parent="StartPanel/Container"]
+[node name="ButtonsContainer" type="HBoxContainer" parent="StartPanel/Container" unique_id=1958601803]
 layout_mode = 2
 alignment = 1
 
-[node name="NewCharacterButton" type="Button" parent="StartPanel/Container/ButtonsContainer"]
+[node name="NewCharacterButton" type="Button" parent="StartPanel/Container/ButtonsContainer" unique_id=1806520053]
 unique_name_in_owner = true
 layout_mode = 2
 text = "New Character"
-icon = SubResource("DPITexture_q6lul")
+icon = SubResource("DPITexture_mxuji")
 
-[node name="OpenCharacterButton" type="Button" parent="StartPanel/Container/ButtonsContainer"]
+[node name="OpenCharacterButton" type="Button" parent="StartPanel/Container/ButtonsContainer" unique_id=2135490745]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Open Character"
-icon = SubResource("DPITexture_q6lul")
+icon = SubResource("DPITexture_mxuji")
 
-[node name="EditorPanel" type="PanelContainer" parent="."]
+[node name="EditorPanel" type="PanelContainer" parent="." unique_id=485079662]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_4ylhb")
 
-[node name="CharacterEditor" parent="EditorPanel" instance=ExtResource("3_gsk7m")]
+[node name="CharacterEditor" parent="EditorPanel" unique_id=1497539274 instance=ExtResource("3_gsk7m")]
 layout_mode = 2

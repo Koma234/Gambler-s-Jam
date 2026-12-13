@@ -10,7 +10,7 @@ signal selected(card_id: String)
 @onready var card_group: CanvasGroup = $CardGroup
 
 @onready var background: ColorRect = $CardGroup/Background
-@onready var art: TextureRect = $CardGroup/ArtFrame/Art
+@onready var upgrade_icon: TextureRect = $CardGroup/ArtFrame/Art
 @onready var card_frame: TextureRect = $CardGroup/CardFrame
 
 @onready var header: HBoxContainer = $CardGroup/Content/Header
@@ -66,6 +66,8 @@ var hover_tween: Tween
 # =====================================================
 
 func _ready() -> void:
+	$Level_up.play()
+	$Music.play()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
@@ -176,32 +178,18 @@ func _ignore_children_mouse(node: Node) -> void:
 # CARD DATA
 # =====================================================
 
+
 func set_data(data: Dictionary) -> void:
 
 	card_data = data
 
-	var rarity: String = data.get(
-		"rarity",
-        "Commun"
-	)
+	var rarity: String = data.get("rarity", "Commun")
+	var rarity_color: Color = data.get("color", Color.CYAN)
 
-	var rarity_color: Color = data.get(
-		"color",
-		Color.CYAN
-	)
-
-	title_label.text = data.get(
-		"name",
-        "Amélioration"
-	)
-
-	description_label.text = data.get(
-		"description",
-        ""
-	)
+	title_label.text = data.get("name", "Amélioration")
+	description_label.text = data.get("description", "")
 
 	rarity_label.text = rarity.to_upper()
-
 	icon_label.text = _get_rarity_icon(rarity)
 
 	rarity_label.add_theme_color_override(
@@ -214,6 +202,9 @@ func set_data(data: Dictionary) -> void:
 		rarity_color
 	)
 
+	# Icône du bonus
+	upgrade_icon.texture = data.get("icon", null)
+
 	# Couleur de la brûlure globale
 	if burn_material:
 		burn_material.set_shader_parameter(
@@ -222,25 +213,26 @@ func set_data(data: Dictionary) -> void:
 		)
 
 
+
 func _get_rarity_icon(rarity: String) -> String:
 
 	match rarity:
 		"Commun":
-			return "◇"
+			return ""
 
 		"Peu commun":
-			return "✦"
+			return ""
 
 		"Rare":
-			return "✧"
+			return ""
 
 		"Épique":
-			return "◆"
+			return ""
 
 		"Légendaire":
-			return "★"
+			return ""
 
-	return "◇"
+	return ""
 
 
 # =====================================================
@@ -367,6 +359,7 @@ func _gui_input(event: InputEvent) -> void:
 			)
 
 			accept_event()
+			$Music.stop()
 
 
 # =====================================================
@@ -374,6 +367,7 @@ func _gui_input(event: InputEvent) -> void:
 # =====================================================
 
 func play_selected() -> void:
+	$Card_selected.play()
 
 	locked = true
 	hovered = false
@@ -410,6 +404,7 @@ func play_selected() -> void:
 # =====================================================
 
 func play_rejected() -> void:
+	$Burning.play()
 
 	locked = true
 	hovered = false

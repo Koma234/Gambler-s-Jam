@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1omwxmocrt02"
+path="res://.godot/imported/[GOOD VIBE Happy Pop] Partycles.wav-3f79514bb724cc38eef26f7d838a0267.sample"
+
+[deps]
+
+source_file="res://Sounds/Music/[GOOD VIBE Happy Pop] Partycles.wav"
+dest_files=["res://.godot/imported/[GOOD VIBE Happy Pop] Partycles.wav-3f79514bb724cc38eef26f7d838a0267.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
