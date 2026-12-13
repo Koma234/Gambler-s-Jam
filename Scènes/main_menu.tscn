@@ -127,7 +127,8 @@ size_flags_vertical = 0
 theme_override_fonts/normal_font = ExtResource("4_wyxpw")
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
-text = "Overdrive 11"
+text = "[wave][color=#F000A8]OVERDRIVE[/color]
+[color=#36D9FF]11[/color]"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -135,9 +136,9 @@ vertical_alignment = 1
 
 [node name="Play" type="Button" parent="TextureRect" unique_id=208815584]
 layout_mode = 0
-offset_left = 182.0
+offset_left = 180.0
 offset_top = 472.0
-offset_right = 762.0
+offset_right = 760.0
 offset_bottom = 568.0
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_m3206")
