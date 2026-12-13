@@ -182,37 +182,9 @@ func apply_upgrade(stat: String, amount: float) -> void:
 
 	stats_changed.emit()
 
-	print("UPGRADE : ", stat, " +", amount)
-	print_stats()
-
-
 # ==========================================
 # VALEURS CALCULEES
 # ==========================================
 
 func get_xp_pickup_radius() -> float:
 	return base_xp_pickup_radius * xp_pickup_range_multiplier
-
-
-# ==========================================
-# DEBUG
-# ==========================================
-
-func print_stats() -> void:
-	print("--- PLAYER STATS ---")
-	print("PV : ", current_health, " / ", max_health)
-	print("Dégâts : x", damage_multiplier)
-	print("Cadence : x", fire_rate_multiplier)
-	print("Vitesse : x", move_speed_multiplier)
-	print("Portée : +", attack_range_bonus)
-	print("XP : x", xp_gain_multiplier)
-	print("Aimant XP : ", get_xp_pickup_radius())
-	print("Projectiles : ", projectile_count)
-	print("Ricochets : ", bullet_ricochet_count)
-	print("Transpercements : ", bullet_pierce_count)
-	print("Omnivampirisme : ", omnivampirism * 100.0, "%")
-	print("--------------------")
-
-
-func debug_movement() -> void:
-	print("Vitesse multiplicateur : ", move_speed_multiplier)

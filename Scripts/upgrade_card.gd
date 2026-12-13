@@ -217,19 +217,19 @@ func set_data(data: Dictionary) -> void:
 func _get_rarity_icon(rarity: String) -> String:
 
 	match rarity:
-		"Commun":
+		"Common":
 			return ""
 
-		"Peu commun":
+		"Uncommon":
 			return ""
 
 		"Rare":
 			return ""
 
-		"Épique":
+		"Epic":
 			return ""
 
-		"Légendaire":
+		"Legendary":
 			return ""
 
 	return ""

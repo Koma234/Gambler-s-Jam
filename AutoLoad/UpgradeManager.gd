@@ -1,4 +1,3 @@
-
 extends Node
 
 signal choices_ready(cards: Array)
@@ -12,9 +11,9 @@ var shockwave: Node = null
 var all_cards: Array[Dictionary] = [
 	{
 		"id": "max_hp",
-		"name": "Cœur renforcé",
-		"rarity": "Commun",
-		"description": "+30 PV maximum",
+		"name": "Reinforced Heart",
+		"rarity": "Common",
+		"description": "+30 Max HP",
 		"stat": "max_health",
 		"amount": 30.0,
 		"color": Color("#A5B5C5"),
@@ -22,9 +21,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "damage",
-		"name": "Surcharge",
+		"name": "Overload",
 		"rarity": "Rare",
-		"description": "+25% de dégâts",
+		"description": "+25% Damage",
 		"stat": "damage",
 		"amount": 0.25,
 		"color": Color("#479BFF"),
@@ -32,9 +31,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "speed",
-		"name": "Survoltage",
-		"rarity": "Peu commun",
-		"description": "+10% de vitesse",
+		"name": "Overclock",
+		"rarity": "Uncommon",
+		"description": "+10% Movement Speed",
 		"stat": "speed",
 		"amount": 0.10,
 		"color": Color("#55E58A"),
@@ -42,9 +41,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "max_hp_2",
-		"name": "Cœur colossal",
-		"rarity": "Épique",
-		"description": "+60 PV maximum",
+		"name": "Colossal Heart",
+		"rarity": "Epic",
+		"description": "+60 Max HP",
 		"stat": "max_health",
 		"amount": 60.0,
 		"color": Color("#C66AFF"),
@@ -52,9 +51,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "damage_2",
-		"name": "Destruction",
-		"rarity": "Légendaire",
-		"description": "+50% de dégâts",
+		"name": "Annihilation",
+		"rarity": "Legendary",
+		"description": "+50% Damage",
 		"stat": "damage",
 		"amount": 0.50,
 		"color": Color("#FFC34D"),
@@ -62,9 +61,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "attaque_speed",
-		"name": "Surcadence",
+		"name": "Rapid Fire",
 		"rarity": "Rare",
-		"description": "+25% de cadence de tir",
+		"description": "+25% Fire Rate",
 		"stat": "fire_rate",
 		"amount": 0.25,
 		"color": Color("#FF6B6B"),
@@ -72,9 +71,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "xp_boost",
-		"name": "Réacteur d'expérience",
-		"rarity": "Épique",
-		"description": "+25% d'XP gagnée",
+		"name": "XP Reactor",
+		"rarity": "Epic",
+		"description": "+25% XP Gain",
 		"stat": "xp_gain",
 		"amount": 0.25,
 		"color": Color("#FFD166"),
@@ -82,9 +81,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "range",
-		"name": "Visée améliorée",
-		"rarity": "Peu commun",
-		"description": "+75 de portée",
+		"name": "Enhanced Targeting",
+		"rarity": "Uncommon",
+		"description": "+75 Attack Range",
 		"stat": "attack_range",
 		"amount": 75.0,
 		"color": Color("#55D6FF"),
@@ -92,9 +91,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "magnet",
-		"name": "Aimant quantique",
+		"name": "Quantum Magnet",
 		"rarity": "Rare",
-		"description": "+50% de portée de collecte",
+		"description": "+50% Pickup Range",
 		"stat": "xp_pickup",
 		"amount": 0.50,
 		"color": Color("#55E5D5"),
@@ -102,9 +101,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "double_shot",
-		"name": "Double tir",
-		"rarity": "Épique",
-		"description": "+1 projectile simultané",
+		"name": "Double Shot",
+		"rarity": "Epic",
+		"description": "+1 Simultaneous Projectile",
 		"stat": "projectile_count",
 		"amount": 1.0,
 		"color": Color("#C66AFF"),
@@ -112,9 +111,9 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "triple_shot",
-		"name": "Triple menace",
-		"rarity": "Légendaire",
-		"description": "+2 projectiles simultanés",
+		"name": "Triple Threat",
+		"rarity": "Legendary",
+		"description": "+2 Simultaneous Projectiles",
 		"stat": "projectile_count",
 		"amount": 2.0,
 		"color": Color("#FFC34D"),
@@ -122,29 +121,29 @@ var all_cards: Array[Dictionary] = [
 	},
 	{
 		"id": "ricochet",
-		"name": "Balle rebondissante",
-		"rarity": "Épique",
-		"description": "+1 ricochet par projectile",
+		"name": "Ricochet",
+		"rarity": "Epic",
+		"description": "+1 Ricochet per Projectile",
 		"stat": "ricochet",
 		"amount": 1.0,
 		"color": Color("#C66AFF"),
 		"icon": preload("res://Sprites/Icons/Ricochet.png")
-		},
-		{
+	},
+	{
 		"id": "pierce",
-		"name": "Munitions perforantes",
-		"rarity": "Épique",
-		"description": "+1 transpercement par projectile",
+		"name": "Armor-Piercing Rounds",
+		"rarity": "Epic",
+		"description": "+1 Pierce per Projectile",
 		"stat": "pierce",
 		"amount": 1.0,
 		"color": Color("#55D6FF"),
 		"icon": preload("res://Sprites/Icons/piercing.png")
-		},
+	},
 	{
 		"id": "omnivampirism",
-		"name": "Omnivampirisme",
-		"rarity": "Épique",
-		"description": "Récupère 3% des dégâts infligés en PV",
+		"name": "Omnivampirism",
+		"rarity": "Epic",
+		"description": "Heal for 3% of damage dealt",
 		"stat": "omnivampirism",
 		"amount": 0.03,
 		"color": Color("#FF647C"),
@@ -154,7 +153,7 @@ var all_cards: Array[Dictionary] = [
 
 
 # ==========================================
-# INITIALISATION
+# INITIALIZATION
 # ==========================================
 
 func _ready() -> void:
@@ -162,6 +161,7 @@ func _ready() -> void:
 
 	if not XpManager.level_up.is_connected(_on_level_up):
 		XpManager.level_up.connect(_on_level_up)
+
 
 # ==========================================
 # LEVEL UP
@@ -178,7 +178,7 @@ func _on_level_up(_new_level: int) -> void:
 
 
 # ==========================================
-# DÉMARRAGE DU LEVEL UP
+# START LEVEL UP
 # ==========================================
 
 func _start_next_level() -> void:
@@ -196,30 +196,30 @@ func _start_next_level() -> void:
 	pending_levels -= 1
 	waiting_for_shockwave = true
 
-	# Mettre le jeu en pause.
+	# Pause the game.
 	get_tree().paused = true
 
-	# Laisser une frame pour que la scène soit disponible.
+	# Wait one frame for the scene to be ready.
 	await get_tree().process_frame
 
-	# Récupérer la Shockwave.
+	# Find the Shockwave.
 	shockwave = get_tree().get_first_node_in_group("level_up_effect")
 
 	if is_instance_valid(shockwave):
 		pass
-		#print("SHOCKWAVE TROUVÉE : ", shockwave.get_path())
+		#print("SHOCKWAVE FOUND: ", shockwave.get_path())
 
 		if not shockwave.effect_finished.is_connected(_on_shockwave_finished):
 			shockwave.effect_finished.connect(_on_shockwave_finished)
 
 		shockwave.play_shockwave()
 	else:
-		push_warning("Shockwave introuvable : affichage direct des cartes")
+		push_warning("Shockwave not found: displaying cards directly")
 		_on_shockwave_finished()
 
 
 # ==========================================
-# FIN DE LA SHOCKWAVE
+# SHOCKWAVE FINISHED
 # ==========================================
 
 func _on_shockwave_finished() -> void:
@@ -237,7 +237,7 @@ func _on_shockwave_finished() -> void:
 
 
 # ==========================================
-# AFFICHAGE DES CARTES
+# DISPLAY UPGRADE CARDS
 # ==========================================
 
 func _open_upgrade_choices() -> void:
@@ -256,7 +256,7 @@ func _open_upgrade_choices() -> void:
 
 
 # ==========================================
-# CHOIX D'AMÉLIORATION
+# CHOOSE UPGRADE
 # ==========================================
 
 func choose_upgrade(card_id: String) -> void:
@@ -275,7 +275,7 @@ func choose_upgrade(card_id: String) -> void:
 			break
 
 	if selected_card.is_empty():
-		push_warning("Amélioration introuvable : " + card_id)
+		push_warning("Upgrade not found: " + card_id)
 		return
 
 	PlayerStats.apply_upgrade(
@@ -285,14 +285,15 @@ func choose_upgrade(card_id: String) -> void:
 
 	waiting_for_choice = false
 
-	# Un autre niveau attend ?
+	# Is another level-up pending?
 	if pending_levels > 0:
 		call_deferred("_start_next_level")
 	else:
 		get_tree().paused = false
 
+
 # ==========================================
-# ANNULATION
+# CANCEL UPGRADES
 # ==========================================
 
 func _cancel_upgrades() -> void:
@@ -302,32 +303,33 @@ func _cancel_upgrades() -> void:
 
 	get_tree().paused = false
 
+
 # ==========================================
-# RARETÉS
+# RARITIES
 # ==========================================
 
 func _rarity_weight(rarity: String) -> float:
 	match rarity:
-		"Commun":
+		"Common":
 			return 55.0
 
-		"Peu commun":
+		"Uncommon":
 			return 25.0
 
 		"Rare":
 			return 13.0
 
-		"Épique":
+		"Epic":
 			return 6.0
 
-		"Légendaire":
+		"Legendary":
 			return 1.0
 
 	return 0.0
 
 
 # ==========================================
-# TIRAGE DES CARTES
+# DRAW UPGRADE CARDS
 # ==========================================
 
 func _draw_cards() -> Array:
