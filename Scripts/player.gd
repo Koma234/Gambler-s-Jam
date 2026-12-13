@@ -1,17 +1,8 @@
 
 extends CharacterBody2D
 
-# =====================================
-# RÉFÉRENCES
-# =====================================
-
 @onready var body: AnimatedSprite2D = $Body
 @onready var gun: Node2D = $Gun
-
-
-# =====================================
-# CONFIGURATION
-# =====================================
 
 @export_category("Movement")
 @export var speed: float = 300.0
@@ -19,20 +10,12 @@ extends CharacterBody2D
 @export_category("Damage Numbers")
 @export var damage_number_scene: PackedScene
 
-
-# =====================================
-# VARIABLES
-# =====================================
-
 var is_dead: bool = false
 var facing_right: bool = true
 
 var original_gun_position: Vector2
 
 
-# =====================================
-# INITIALISATION
-# =====================================
 
 func _ready() -> void:
 	original_gun_position = gun.position
@@ -42,11 +25,6 @@ func _ready() -> void:
 	)
 
 	body.play("Idle")
-
-
-# =====================================
-# DÉPLACEMENT
-# =====================================
 
 func _physics_process(_delta: float) -> void:
 	if is_dead:
@@ -84,10 +62,6 @@ func _physics_process(_delta: float) -> void:
 		gun.set_facing(Vector2.LEFT)
 
 
-# =====================================
-# ORIENTATION DU PERSONNAGE ET DU PISTOLET
-# =====================================
-
 func _on_aim_direction_changed(direction: Vector2) -> void:
 
 	if direction.x > 0.20:
@@ -102,9 +76,6 @@ func _on_aim_direction_changed(direction: Vector2) -> void:
 	gun.position.x = absf(original_gun_position.x) * side
 	gun.z_index = 1 if facing_right else -1
 
-# =====================================
-# SANTÉ
-# =====================================
 
 func take_damage(amount: int) -> void:
 	CrankManager.register_player_hit()
@@ -134,11 +105,6 @@ func heal(amount: int) -> void:
 
 	PlayerStats.heal(amount)
 
-
-# =====================================
-# MORT
-# =====================================
-
 func die() -> void:
 	if is_dead:
 		return
@@ -157,10 +123,6 @@ func die() -> void:
 	$DeathScreen.visible = true
 	get_tree().paused = true
 
-
-# =====================================
-# INPUT
-# =====================================
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

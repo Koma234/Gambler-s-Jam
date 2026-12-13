@@ -10,16 +10,13 @@ func _ready() -> void:
 	add_to_group("xp_bar")
 	pivot_offset = size / 2.0
 
-	# Masquer le remplissage classique
 	add_theme_stylebox_override(
 		"fill",
 		StyleBoxEmpty.new()
 	)
 
-	# Connexion aux signaux
 	XpManager.xp_changed.connect(_on_xp_changed)
 
-	# Initialisation
 	min_value = 0
 	max_value = XpManager.xp_to_next_level
 	value = XpManager.current_xp

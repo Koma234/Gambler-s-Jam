@@ -5,9 +5,6 @@ signal health_changed(current_health: int, max_health: int)
 signal stats_changed
 signal player_died
 
-# ==========================================
-# SANTE
-# ==========================================
 
 var max_health: int = 100
 var current_health: int = 100
@@ -16,9 +13,6 @@ var dead: bool = false
 var omnivampirism: float = 0.0
 var omnivampirism_remainder: float = 0.0
 
-# ==========================================
-# COMBAT
-# ==========================================
 
 var damage_multiplier: float = 1.0
 var fire_rate_multiplier: float = 1.0
@@ -30,24 +24,13 @@ var projectile_spread_degrees: float = 18.0
 var bullet_ricochet_count: int = 0
 var bullet_pierce_count: int = 0
 
-# ==========================================
-# DEPLACEMENT
-# ==========================================
 
 var move_speed_multiplier: float = 1.0
-
-# ==========================================
-# EXPERIENCE
-# ==========================================
 
 var xp_gain_multiplier: float = 1.0
 var xp_pickup_range_multiplier: float = 1.0
 
 @export var base_xp_pickup_radius: float = 70.0
-
-# ==========================================
-# INITIALISATION
-# ==========================================
 
 func _ready() -> void:
 	emit_health()
@@ -80,11 +63,6 @@ func reset_stats() -> void:
 	emit_health()
 	stats_changed.emit()
 
-
-# ==========================================
-# SANTE
-# ==========================================
-
 func emit_health() -> void:
 	health_changed.emit(current_health, max_health)
 
@@ -112,11 +90,6 @@ func heal(amount: int) -> void:
 func is_dead() -> bool:
 	return current_health <= 0
 
-
-# ==========================================
-# OMNIVAMPIRISME
-# ==========================================
-
 func apply_omnivampirism(damage_dealt: int) -> void:
 	if dead or damage_dealt <= 0 or omnivampirism <= 0.0:
 		return
@@ -128,11 +101,6 @@ func apply_omnivampirism(damage_dealt: int) -> void:
 	if healing > 0:
 		omnivampirism_remainder -= healing
 		heal(healing)
-
-
-# ==========================================
-# AMELIORATIONS
-# ==========================================
 
 func apply_upgrade(stat: String, amount: float) -> void:
 	if dead or amount <= 0.0:
@@ -181,10 +149,6 @@ func apply_upgrade(stat: String, amount: float) -> void:
 			return
 
 	stats_changed.emit()
-
-# ==========================================
-# VALEURS CALCULEES
-# ==========================================
 
 func get_xp_pickup_radius() -> float:
 	return base_xp_pickup_radius * xp_pickup_range_multiplier

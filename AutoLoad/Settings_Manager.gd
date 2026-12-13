@@ -3,19 +3,15 @@ extends Node
 
 const SAVE_PATH := "user://settings.cfg"
 
-# Gameplay
 var show_fps: bool = true
 var show_damage_numbers: bool = true
 
-# Audio (0 à 100)
 var master_volume: float = 100.0
 var music_volume: float = 80.0
 var sfx_volume: float = 80.0
 
-# Vidéo
 var vsync_enabled: bool = true
 
-# Touches par défaut : ZQSD
 var key_bindings := {
 	"up": KEY_Z,
 	"down": KEY_S,
@@ -28,11 +24,6 @@ var key_bindings := {
 func _ready() -> void:
 	load_settings()
 	apply_settings()
-
-
-# =====================================
-# APPLICATION DES PARAMÈTRES
-# =====================================
 
 func apply_settings() -> void:
 	# Audio
@@ -71,10 +62,6 @@ func set_bus_volume(bus_name: String, value: float) -> void:
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(value / 100.0))
 
 
-# =====================================
-# CONFIGURATION DES TOUCHES
-# =====================================
-
 func change_key(action: String, keycode: int) -> void:
 	if not InputMap.has_action(action):
 		push_warning("Action inconnue : " + action)
@@ -101,10 +88,6 @@ func reset_key_bindings() -> void:
 	for action in key_bindings:
 		change_key(action, key_bindings[action])
 
-
-# =====================================
-# SAUVEGARDE
-# =====================================
 
 func save_settings() -> void:
 	var config := ConfigFile.new()

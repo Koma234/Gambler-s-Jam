@@ -43,11 +43,6 @@ func _physics_process(delta: float) -> void:
 	if timer >= lifetime:
 		queue_free()
 
-
-# =================================
-# COLLISION AVEC UN ENNEMI
-# =================================
-
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("enemies"):
 		return
@@ -95,11 +90,6 @@ func _on_body_entered(body: Node2D) -> void:
 			return
 
 	queue_free()
-
-
-# =================================
-# RECHERCHE POUR LE RICOCHET
-# =================================
 
 func find_next_enemy() -> Node2D:
 	var nearest_enemy: Node2D = null

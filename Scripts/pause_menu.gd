@@ -8,11 +8,6 @@ func _ready() -> void:
 	visible = false
 	settings_menu.visible = false
 
-
-# =====================================
-# PAUSE / REPRISE
-# =====================================
-
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("pause") or event.is_echo():
 		return
@@ -41,10 +36,6 @@ func resume_game() -> void:
 	visible = false
 	get_tree().paused = false
 
-
-# =====================================
-# BOUTONS
-# =====================================
 
 func _on_resume_pressed() -> void:
 	$Click.pitch_scale = randf_range(0.9, 1.1)

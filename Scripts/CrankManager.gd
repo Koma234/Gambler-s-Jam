@@ -174,9 +174,6 @@ func get_enemy_health_multiplier() -> float:
 func get_enemy_speed_multiplier() -> float:
 	return 1.0 + get_difficulty() * 0.012
 
-# =====================================
-# RÉCOMPENSES XP
-# =====================================
 
 func get_enemy_xp_multiplier() -> float:
 	return minf(

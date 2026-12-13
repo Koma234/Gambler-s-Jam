@@ -46,11 +46,6 @@ func _ready() -> void:
 
 	load_ui()
 
-
-# =====================================
-# CHARGEMENT DE L'INTERFACE
-# =====================================
-
 func load_ui() -> void:
 	fps_check.set_pressed_no_signal(SettingsManager.show_fps)
 	damage_check.set_pressed_no_signal(SettingsManager.show_damage_numbers)
@@ -71,11 +66,6 @@ func update_key_buttons() -> void:
 	right_button.text = OS.get_keycode_string(SettingsManager.key_bindings["right"])
 	pause_button.text = OS.get_keycode_string(SettingsManager.key_bindings["pause"])
 
-
-# =====================================
-# GAMEPLAY
-# =====================================
-
 func _on_fps_toggled(value: bool) -> void:
 	SettingsManager.show_fps = value
 	SettingsManager.apply_settings()
@@ -85,10 +75,6 @@ func _on_damage_toggled(value: bool) -> void:
 	SettingsManager.show_damage_numbers = value
 	SettingsManager.apply_settings()
 
-
-# =====================================
-# AUDIO
-# =====================================
 
 func _on_master_changed(value: float) -> void:
 	SettingsManager.master_volume = value
@@ -104,19 +90,10 @@ func _on_sfx_changed(value: float) -> void:
 	SettingsManager.sfx_volume = value
 	SettingsManager.apply_settings()
 
-
-# =====================================
-# VIDEO
-# =====================================
-
 func _on_vsync_toggled(value: bool) -> void:
 	SettingsManager.vsync_enabled = value
 	SettingsManager.apply_settings()
 
-
-# =====================================
-# RECONFIGURATION DES TOUCHES
-# =====================================
 
 func _on_rebind_pressed(action: String) -> void:
 	waiting_for_key = action
@@ -156,10 +133,6 @@ func _input(event: InputEvent) -> void:
 
 		get_viewport().set_input_as_handled()
 
-
-# =====================================
-# RESET / APPLY / FERMETURE
-# =====================================
 
 func _on_reset_pressed() -> void:
 	SettingsManager.reset_defaults()

@@ -152,20 +152,11 @@ var all_cards: Array[Dictionary] = [
 ]
 
 
-# ==========================================
-# INITIALIZATION
-# ==========================================
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	if not XpManager.level_up.is_connected(_on_level_up):
 		XpManager.level_up.connect(_on_level_up)
-
-
-# ==========================================
-# LEVEL UP
-# ==========================================
 
 func _on_level_up(_new_level: int) -> void:
 	if PlayerStats.dead:
@@ -175,11 +166,6 @@ func _on_level_up(_new_level: int) -> void:
 
 	if not waiting_for_choice and not waiting_for_shockwave:
 		call_deferred("_start_next_level")
-
-
-# ==========================================
-# START LEVEL UP
-# ==========================================
 
 func _start_next_level() -> void:
 	if waiting_for_choice or waiting_for_shockwave:
@@ -196,18 +182,14 @@ func _start_next_level() -> void:
 	pending_levels -= 1
 	waiting_for_shockwave = true
 
-	# Pause the game.
 	get_tree().paused = true
 
-	# Wait one frame for the scene to be ready.
 	await get_tree().process_frame
 
-	# Find the Shockwave.
 	shockwave = get_tree().get_first_node_in_group("level_up_effect")
 
 	if is_instance_valid(shockwave):
 		pass
-		#print("SHOCKWAVE FOUND: ", shockwave.get_path())
 
 		if not shockwave.effect_finished.is_connected(_on_shockwave_finished):
 			shockwave.effect_finished.connect(_on_shockwave_finished)
@@ -216,11 +198,6 @@ func _start_next_level() -> void:
 	else:
 		push_warning("Shockwave not found: displaying cards directly")
 		_on_shockwave_finished()
-
-
-# ==========================================
-# SHOCKWAVE FINISHED
-# ==========================================
 
 func _on_shockwave_finished() -> void:
 	if not waiting_for_shockwave:
@@ -235,11 +212,6 @@ func _on_shockwave_finished() -> void:
 
 	_open_upgrade_choices()
 
-
-# ==========================================
-# DISPLAY UPGRADE CARDS
-# ==========================================
-
 func _open_upgrade_choices() -> void:
 	if waiting_for_choice:
 		return
@@ -253,11 +225,6 @@ func _open_upgrade_choices() -> void:
 	var choices: Array = _draw_cards()
 
 	choices_ready.emit(choices)
-
-
-# ==========================================
-# CHOOSE UPGRADE
-# ==========================================
 
 func choose_upgrade(card_id: String) -> void:
 	if not waiting_for_choice:
@@ -291,22 +258,12 @@ func choose_upgrade(card_id: String) -> void:
 	else:
 		get_tree().paused = false
 
-
-# ==========================================
-# CANCEL UPGRADES
-# ==========================================
-
 func _cancel_upgrades() -> void:
 	pending_levels = 0
 	waiting_for_choice = false
 	waiting_for_shockwave = false
 
 	get_tree().paused = false
-
-
-# ==========================================
-# RARITIES
-# ==========================================
 
 func _rarity_weight(rarity: String) -> float:
 	match rarity:
@@ -326,11 +283,6 @@ func _rarity_weight(rarity: String) -> float:
 			return 1.0
 
 	return 0.0
-
-
-# ==========================================
-# DRAW UPGRADE CARDS
-# ==========================================
 
 func _draw_cards() -> Array:
 	var pool: Array = all_cards.duplicate(true)

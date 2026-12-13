@@ -3,10 +3,6 @@ extends Control
 
 signal selected(card_id: String)
 
-# =====================================================
-# NODES
-# =====================================================
-
 @onready var card_group: CanvasGroup = $CardGroup
 
 @onready var background: ColorRect = $CardGroup/Background
@@ -25,24 +21,13 @@ signal selected(card_id: String)
 @export var tilt_smoothness: float = 12.0
 @export var tilt_return_speed: float = 8.0
 
-# =====================================================
-# MATERIALS
-# =====================================================
 
 var holographic_material: ShaderMaterial
 var burn_material: ShaderMaterial
 
 
-# =====================================================
-# DATA
-# =====================================================
-
 var card_data: Dictionary = {}
 
-
-# =====================================================
-# STATES
-# =====================================================
 
 var hovered: bool = false
 var locked: bool = false
@@ -54,16 +39,7 @@ var current_rotation: Vector2 = Vector2.ZERO
 var target_tilt: float = 0.0
 var current_tilt: float = 0.0
 
-# =====================================================
-# TWEENS
-# =====================================================
-
 var hover_tween: Tween
-
-
-# =====================================================
-# INITIALIZATION
-# =====================================================
 
 func _ready() -> void:
 	$Level_up.play()
@@ -71,10 +47,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	# Taille minimale : le HBoxContainer gère la taille réelle
 	custom_minimum_size = Vector2(270, 420)
 
-	# Les éléments visuels occupent la carte
 	card_frame.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	background.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 
@@ -108,25 +82,18 @@ func _ready() -> void:
 		self, "modulate:a", 1.0, 0.35
 	)
 
-# =====================================================
-# MATERIAL SETUP
-# =====================================================
-
 func _setup_materials() -> void:
 
-	# Shader de brûlure sur toute la carte
 	if card_group.material:
 		card_group.material = card_group.material.duplicate()
 
 	burn_material = card_group.material as ShaderMaterial
 
-	# Shader holographique sur le fond
 	if background.material:
 		background.material = background.material.duplicate()
 
 	holographic_material = background.material as ShaderMaterial
 
-	# Valeurs initiales
 	if burn_material:
 		burn_material.set_shader_parameter(
 			"dissolve_value",
@@ -139,10 +106,6 @@ func _setup_materials() -> void:
 			0.0
 		)
 
-
-# =====================================================
-# CARD SIZE
-# =====================================================
 
 func _sync_card_size() -> void:
 	if not is_node_ready():
@@ -161,10 +124,6 @@ func _update_pivot() -> void:
 	pivot_offset = size / 2.0
 
 
-# =====================================================
-# MOUSE FILTER
-# =====================================================
-
 func _ignore_children_mouse(node: Node) -> void:
 	for child in node.get_children():
 
@@ -173,10 +132,6 @@ func _ignore_children_mouse(node: Node) -> void:
 
 		_ignore_children_mouse(child)
 
-
-# =====================================================
-# CARD DATA
-# =====================================================
 
 
 func set_data(data: Dictionary) -> void:
@@ -202,10 +157,8 @@ func set_data(data: Dictionary) -> void:
 		rarity_color
 	)
 
-	# Icône du bonus
 	upgrade_icon.texture = data.get("icon", null)
 
-	# Couleur de la brûlure globale
 	if burn_material:
 		burn_material.set_shader_parameter(
 			"burn_color",
@@ -234,27 +187,19 @@ func _get_rarity_icon(rarity: String) -> String:
 
 	return ""
 
-
-# =====================================================
-# HOLOGRAPHIC EFFECT
-# =====================================================
-
 func _process(delta: float) -> void:
 
 	if hovered and not locked:
 
 		var local_mouse := get_local_mouse_position()
 
-		# Position normalisée entre -1 et 1
 		var mouse_offset := Vector2(
 			(local_mouse.x / maxf(size.x, 1.0) - 0.5) * 2.0,
 			(local_mouse.y / maxf(size.y, 1.0) - 0.5) * 2.0
 		)
 
-		# Inclinaison selon la position horizontale
 		target_tilt = -mouse_offset.x * max_tilt
 
-		# Effet holographique
 		if holographic_material:
 			holographic_material.set_shader_parameter(
 				"mouse_screen_pos",
@@ -275,7 +220,6 @@ func _process(delta: float) -> void:
 				0.0
 			)
 
-	# Retour progressif avec interpolation indépendante du framerate
 	var smooth_speed := tilt_smoothness if hovered else tilt_return_speed
 
 	current_tilt = lerpf(
@@ -285,11 +229,6 @@ func _process(delta: float) -> void:
 	)
 
 	rotation_degrees = current_tilt
-
-
-# =====================================================
-# MOUSE ENTER
-# =====================================================
 
 func _on_mouse_entered() -> void:
 	if locked:
@@ -309,11 +248,6 @@ func _on_mouse_entered() -> void:
 		Vector2(1.07, 1.07),
 		0.2
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-# =====================================================
-# MOUSE EXIT
-# =====================================================
 
 func _on_mouse_exited() -> void:
 	hovered = false
@@ -338,11 +272,6 @@ func _on_mouse_exited() -> void:
 		0.25
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-
-# =====================================================
-# CARD SELECTION
-# =====================================================
-
 func _gui_input(event: InputEvent) -> void:
 
 	if locked:
@@ -361,11 +290,6 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 			$Music.stop()
 
-
-# =====================================================
-# SELECTED CARD
-# =====================================================
-
 func play_selected() -> void:
 	$Card_selected.play()
 
@@ -382,7 +306,6 @@ func play_selected() -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 
-	# Agrandissement
 	tween.tween_property(
 		self,
 		"scale",
@@ -390,18 +313,12 @@ func play_selected() -> void:
 		0.45
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-	# La carte remonte
 	tween.tween_property(
 		self,
 		"position:y",
 		position.y - 20.0,
 		0.4
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-
-# =====================================================
-# REJECTED CARDS / BURN
-# =====================================================
 
 func play_rejected() -> void:
 	$Burning.play()
@@ -423,8 +340,7 @@ func play_rejected() -> void:
 
 	var tween := create_tween()
 	tween.set_parallel(true)
-
-	# Brûlure de toute la carte via CanvasGroup
+	
 	if burn_material:
 
 		tween.tween_method(
@@ -438,7 +354,6 @@ func play_rejected() -> void:
 			0.8
 		)
 
-	# Réduction
 	tween.tween_property(
 		self,
 		"scale",
@@ -446,7 +361,6 @@ func play_rejected() -> void:
 		0.8
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
-	# Disparition finale
 	tween.chain().tween_property(
 		self,
 		"modulate:a",

@@ -21,7 +21,6 @@ func _ready() -> void:
 	shader_material = material as ShaderMaterial
 
 	if shader_material == null:
-		push_error("Shockwave : ShaderMaterial manquant sur le ColorRect !")
 		return
 
 	visible = false

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdwub28re081n"]
 
-[ext_resource type="Script" uid="uid://i60fy6vdp465" path="res://Scènes/rats.gd" id="1_nf07y"]
+[ext_resource type="Script" uid="uid://i60fy6vdp465" path="res://Scripts/rats.gd" id="1_nf07y"]
 [ext_resource type="PackedScene" uid="uid://cbxvojn5djh2w" path="res://Scènes/damage_number.tscn" id="2_ce1dx"]
 [ext_resource type="Texture2D" uid="uid://bdvw6cvqfumm6" path="res://Sprites/Monsters/Rat_Gray_Attack.png" id="2_dc418"]
 [ext_resource type="PackedScene" uid="uid://cgu3te8acf8x2" path="res://Scènes/xp_orb.tscn" id="2_pqr8o"]
@@ -187,7 +187,7 @@ damage_number_scene = ExtResource("2_ce1dx")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=907101994]
 material = SubResource("ShaderMaterial_bn5jh")
 sprite_frames = SubResource("SpriteFrames_dd6um")
-animation = &"Attack"
+animation = &"Walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2026422758]
 position = Vector2(-1.1920929e-07, 11.999999)

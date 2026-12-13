@@ -9,9 +9,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-# =====================================
-# MENU PRINCIPAL
-# =====================================
 
 func _on_main_menu_pressed() -> void:
 	if is_restarting:
@@ -32,10 +29,6 @@ func _on_main_menu_pressed() -> void:
 		"res://Scènes/main_menu.tscn"
 	)
 
-
-# =====================================
-# RECOMMENCER
-# =====================================
 
 func _on_retry_pressed() -> void:
 	if is_restarting:

@@ -33,13 +33,13 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
 
 	if not player:
-		push_warning("Aucun joueur trouvé dans le groupe player !")
+		pass
 
 	if not mushroom_scene:
-		push_warning("Aucune scène ennemi assignée !")
+		pass
 
 	if not spawn_timer:
-		push_warning("Aucun Timer assigné !")
+		pass
 	else:
 		spawn_timer.wait_time = base_spawn_interval
 

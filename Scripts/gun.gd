@@ -64,11 +64,6 @@ func _physics_process(delta: float) -> void:
 			0.01
 		)
 
-
-# =================================
-# RECHERCHE DES ENNEMIS
-# =================================
-
 func find_nearest_enemy() -> Node2D:
 	var nearest_enemy: Node2D = null
 
@@ -99,9 +94,6 @@ func find_nearest_enemy() -> Node2D:
 	return nearest_enemy
 
 
-# =================================
-# TIR
-# =================================
 
 
 func shoot() -> void:
@@ -114,7 +106,6 @@ func shoot() -> void:
 		target.global_position - muzzle.global_position
 	).normalized()
 
-	# Calcul des dégâts avec le multiplicateur
 	var final_damage := maxi(
 		1,
 		roundi(damage * PlayerStats.damage_multiplier)
@@ -150,12 +141,6 @@ func shoot() -> void:
 			PlayerStats.bullet_ricochet_count,
 			PlayerStats.omnivampirism
 		)
-
-
-
-# =================================
-# ORIENTATION DE BASE
-# =================================
 
 func set_facing(direction: Vector2) -> void:
 	if direction.length_squared() < 0.001:

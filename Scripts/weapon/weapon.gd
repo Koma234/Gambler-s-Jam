@@ -54,6 +54,5 @@ func find_nearest_enemy() -> Node2D:
 	return nearest_enemy
 
 
-# Chaque arme possède sa propre attaque.
 func attack(_target: Node2D) -> void:
 	pass

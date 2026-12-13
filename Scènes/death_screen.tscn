@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cfd8rx7h3g68t" path="res://Scripts/death_screen.gd" id="1_lot31"]
 [ext_resource type="FontFile" uid="uid://bqh5s2tsiobnl" path="res://Fonts/dungeon-mode.ttf" id="1_q25uw"]
 [ext_resource type="Script" uid="uid://b4j6pxhvybky6" path="res://Scènes/main_menu.gd" id="3_m4p1o"]
-[ext_resource type="Script" uid="uid://cnr73bqqdniay" path="res://Scènes/retry.gd" id="4_e4tab"]
+[ext_resource type="Script" uid="uid://cnr73bqqdniay" path="res://Scripts/retry.gd" id="4_e4tab"]
 [ext_resource type="AudioStream" uid="uid://cltst61mtp7yv" path="res://Sounds/Bubble.mp3" id="5_e4tab"]
 
 [sub_resource type="Shader" id="Shader_i35kv"]

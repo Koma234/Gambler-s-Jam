@@ -3,16 +3,10 @@ extends CharacterBody2D
 
 signal hit_player
 
-# =====================================
-# RÉFÉRENCES
-# =====================================
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: ProgressBar = $HealthBar_ennemie
 
-# =====================================
-# CONFIGURATION
-# =====================================
 
 @export_category("Movement")
 @export var speed: float = 180.0
@@ -34,9 +28,6 @@ signal hit_player
 @export_category("Damage Numbers")
 @export var damage_number_scene: PackedScene
 
-# =====================================
-# VARIABLES
-# =====================================
 
 var current_health: float
 var player: Node2D
@@ -46,11 +37,6 @@ var is_attacking: bool = false
 var is_dead: bool = false
 
 var current_animation: String = ""
-
-
-# =====================================
-# INITIALISATION
-# =====================================
 
 func _ready() -> void:
 	if sprite.material:
@@ -66,11 +52,6 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
 
 	sprite.play("Idle")
-
-
-# =====================================
-# DÉPLACEMENT
-# =====================================
 
 func _physics_process(_delta: float) -> void:
 	if is_dead:
@@ -92,11 +73,6 @@ func _physics_process(_delta: float) -> void:
 
 	update_animation()
 	update_sprite_direction()
-
-
-# =====================================
-# ANIMATIONS
-# =====================================
 
 func update_animation() -> void:
 	if is_attacking or is_dead:
@@ -130,14 +106,11 @@ func play_attack_animation() -> void:
 	sprite.play("Attack")
 
 	await sprite.animation_finished
+	
+	sprite.play("Walk")
 
 	if is_instance_valid(self) and not is_dead:
 		is_attacking = false
-
-
-# =====================================
-# ATTAQUE AU CONTACT
-# =====================================
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if is_dead:
@@ -156,11 +129,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 		if is_instance_valid(self) and not is_dead:
 			can_attack = true
-
-
-# =====================================
-# SANTÉ ET DIFFICULTÉ
-# =====================================
 
 func apply_crank_difficulty(
 	health_multiplier: float,
@@ -194,11 +162,6 @@ func take_damage(amount: int) -> void:
 	if current_health <= 0:
 		die()
 
-
-# =====================================
-# MORT ET RÉCOMPENSES
-# =====================================
-
 func die() -> void:
 	if is_dead:
 		return
@@ -212,7 +175,6 @@ func die() -> void:
 	# Récompense CRANK
 	CrankManager.register_kill(crank_reward)
 
-	# Désactiver les collisions après le traitement physique
 	call_deferred("disable_collisions")
 
 	# Supprimer la barre de vie
@@ -221,9 +183,8 @@ func die() -> void:
 	if xp_orb_scene:
 		spawn_xp_orb.call_deferred()
 	else:
-		push_warning("Rat : aucune scène XP Orb assignée !")
-
-	# Animation de dissolution
+		pass
+	
 	var shader_material := sprite.material as ShaderMaterial
 
 	if shader_material:

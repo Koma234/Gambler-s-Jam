@@ -44,7 +44,6 @@ func _on_card_selected(card_id: String) -> void:
 		else:
 			card.play_rejected()
 
-	# Laisser le temps de voir la carte sélectionnée
 	await get_tree().create_timer(0.75).timeout
 
 	UpgradeManager.choose_upgrade(card_id)
